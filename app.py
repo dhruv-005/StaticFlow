@@ -104,8 +104,8 @@ def call_ai(system_prompt, user_description):
             continue
         try:
             start = time.time()
-            async with httpx.AsyncClient(timeout=60) as client:
-                r = await client.post(p["url"],
+            with httpx.Client(timeout=60) as client:
+                r = client.post(p["url"],
                     headers={"Authorization": f"Bearer {p['key']}", "Content-Type": "application/json"},
                     json={"model": p["model"], "messages": [{"role": "system", "content": system_prompt},
                                {"role": "user", "content": user_description}], "temperature": 0.2, "max_tokens": 3500})
@@ -128,8 +128,8 @@ def generate_spec_flow(description):
             continue
         try:
             start = time.time()
-            async with httpx.AsyncClient(timeout=60) as client:
-                r = await client.post(p["url"],
+            with httpx.Client(timeout=60) as client:
+                r = client.post(p["url"],
                     headers={"Authorization": f"Bearer {p['key']}", "Content-Type": "application/json"},
                     json={"model": p["model"], "messages": [{"role": "system", "content": SYSTEM_PROMPT_SPEC},
                                {"role": "user", "content": description}], "temperature": 0.2, "max_tokens": 3500})
@@ -153,8 +153,8 @@ def generate_python_code(spec):
             continue
         try:
             start = time.time()
-            async with httpx.AsyncClient(timeout=60) as client:
-                r = await client.post(p["url"],
+            with httpx.Client(timeout=60) as client:
+                r = client.post(p["url"],
                     headers={"Authorization": f"Bearer {p['key']}", "Content-Type": "application/json"},
                     json={"model": p["model"], "messages": [{"role": "system", "content": SYSTEM_PROMPT_CODE},
                                {"role": "user", "content": json.dumps(spec)}], "temperature": 0.2, "max_tokens": 3500})
@@ -178,8 +178,8 @@ def generate_tests(spec):
             continue
         try:
             start = time.time()
-            async with httpx.AsyncClient(timeout=60) as client:
-                r = await client.post(p["url"],
+            with httpx.Client(timeout=60) as client:
+                r = client.post(p["url"],
                     headers={"Authorization": f"Bearer {p['key']}", "Content-Type": "application/json"},
                     json={"model": p["model"], "messages": [{"role": "system", "content": SYSTEM_PROMPT_TESTS},
                                {"role": "user", "content": json.dumps(spec)}], "temperature": 0.2, "max_tokens": 3500})
@@ -203,8 +203,8 @@ def run_security_audit(spec):
             continue
         try:
             start = time.time()
-            async with httpx.AsyncClient(timeout=60) as client:
-                r = await client.post(p["url"],
+            with httpx.Client(timeout=60) as client:
+                r = client.post(p["url"],
                     headers={"Authorization": f"Bearer {p['key']}", "Content-Type": "application/json"},
                     json={"model": p["model"], "messages": [{"role": "system", "content": SYSTEM_PROMPT_SECURITY},
                                {"role": "user", "content": json.dumps(spec)}], "temperature": 0.2, "max_tokens": 2000})
@@ -428,14 +428,14 @@ def health():
     return {"status": "ok", "service": "staticflow-ai"}
 
 @app.post("/api/generate")
-async def generate(req):
+def generate(req):
     for p in PROVIDERS:
         if not p["key"] or p["key"] == "paste-your":
             continue
         try:
             start = time.time()
-            async with httpx.AsyncClient(timeout=60) as client:
-                r = await client.post(p["url"],
+            with httpx.Client(timeout=60) as client:
+                r = client.post(p["url"],
                     headers={"Authorization": f"Bearer {p['key']}", "Content-Type": "application/json"},
                     json={"model": p["model"], "messages": [{"role": "system", "content": SYSTEM_PROMPT_SPEC},
                                {"role": "user", "content": req.description}], "temperature": 0.2, "max_tokens": 3500})
