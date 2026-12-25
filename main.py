@@ -7,6 +7,7 @@ import httpx
 from dotenv import load_dotenv
 
 load_dotenv()
+
 app = FastAPI(title="StaticFlow AI")
 
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -21,11 +22,9 @@ Return ONLY valid JSON, no markdown, no explanation."""
 
 def extract_json(text: str):
     text = text.strip()
-    # remove markdown code blocks
-    text = re.sub(r'^```json|^```|```$', '', text, flags=re.MULTILINE).strip()
-    # find first { to last }
-    start = text.find('{')
-    end = text.rfind('}') + 1
+    text = re.sub(r"^```json|^```|```$", "", text, flags=re.MULTILINE).strip()
+    start = text.find("{")
+    end = text.rfind("}") + 1
     if start >= 0 and end > start:
         return json.loads(text[start:end])
     return json.loads(text)
@@ -65,11 +64,9 @@ async def generate(req: GenerateRequest):
             start = time.time()
             async with httpx.AsyncClient(timeout=60) as client:
                 r = await client.post(p["url"],
-                    headers={"Authorization": f"Bearer {p['key']}", "Content-Type": "application/json"},
-                    json={"model": p["model"],
-                          "messages": [{"role": "system", "content": SYSTEM_PROMPT},
-                                       {"role": "user", "content": req.description}],
-                          "temperature": 0.2, "max_tokens": 3500})
+                    headers={"Authorization": f"Bearer {p[key]}", "Content-Type": "application/json"},
+                    json={"model": p["model"], "messages": [{"role": "system", "content": SYSTEM_PROMPT},
+                               {"role": "user", "content": req.description}], "temperature": 0.2, "max_tokens": 3500})
                 if r.status_code != 200:
                     continue
                 content = r.json()["choices"][0]["message"]["content"]
@@ -79,4 +76,8 @@ async def generate(req: GenerateRequest):
         except Exception:
             continue
     return {"success": True, "provider": "mock", "latency_ms": 0,
-            "note": "Add real API keys in .env for live AI", "spec": MOCK_SPEC}
+        "note": "Add real API keys in .env for live AI", "spec": MOCK_SPEC}
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
