@@ -345,7 +345,8 @@ with gr.Blocks(title="StaticFlow AI") as demo:
     btn_gen.click(
         fn=generate_spec_flow,
         inputs=desc,
-        outputs=[status_box, spec_output, registry_dropdown]
+        outputs=[status_box, spec_output, registry_dropdown],
+        api_name="generate_spec_flow"
     )
 
     btn_codegen.click(
