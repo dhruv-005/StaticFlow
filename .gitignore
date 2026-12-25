@@ -5,3 +5,4 @@ __pycache__/
 *.db/
 /tmp/
 node_modules/
+*_backup.py
