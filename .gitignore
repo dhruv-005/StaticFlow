@@ -12,3 +12,5 @@ _backup.py
 backups/
 web/dist/
 web/.env
+.vercel
+.env*
