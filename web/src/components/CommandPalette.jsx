@@ -105,7 +105,7 @@ export default function CommandPalette({ open, onClose }) {
                     isSelected ? 'bg-raise border border-volt/30 text-ink' : 'text-mite hover:text-ink'
                   }">
                     <div className="flex items-center gap-3">
-                      <div className={`p-1.5 rounded ${isSelected ? 'text-volt bg-volt/10' : 'text-dim bg-void'}`>
+                      <div className={`p-1.5 rounded ${isSelected ? 'text-volt bg-volt/10' : 'text-dim bg-void'}`}>
                         <Icon className="w-4 h-4" />
                       </div>
                       <div>
