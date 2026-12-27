@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom"
-import { useHero, useStats, useSteps, useLiveFeatures, usePrompts } from "../lib/lib"
+import { useHero, useStats, useSteps, useLiveFeatures, usePrompts } from "../lib/usePricing"
 import MonoTag from "../components/MonoTag"
 import VoltButton from "../components/VoltButton"
 import CrosshairCard from "../components/CrosshairCard"

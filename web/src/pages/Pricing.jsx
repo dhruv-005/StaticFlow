@@ -1,4 +1,4 @@
-import { usePricing } from "../lib/lib"
+import { usePricing } from "../lib/usePricing"
 import VoltButton from "../components/VoltButton"
 import CrosshairCard from "../components/CrosshairCard"
 

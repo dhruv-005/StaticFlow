@@ -1,4 +1,4 @@
-import { useRoadmap } from "../lib/lib"
+import { useRoadmap } from "../lib/usePricing"
 import MonoTag from "../components/MonoTag"
 
 const milestones = { M1: "FOUNDATION", M2: "INTELLIGENCE", M3: "ENTERPRISE", M4: "PRODUCTION" }

@@ -1,4 +1,4 @@
-import { usePrompts } from "../lib/lib"
+import { usePrompts } from "../lib/usePricing"
 import VoltButton from "../components/VoltButton"
 import CrosshairCard from "../components/CrosshairCard"
 

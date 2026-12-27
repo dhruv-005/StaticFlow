@@ -1,4 +1,4 @@
-import { useChangelog } from "../lib/lib"
+import { useChangelog } from "../lib/usePricing"
 import MonoTag from "../components/MonoTag"
 
 export default function Changelog() {

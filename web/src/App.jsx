@@ -1,4 +1,5 @@
-import { HashRouter, Routes, Route, lazy, Suspense } from 'react-router-dom'
+import React, { lazy, Suspense } from 'react'
+import { HashRouter, Routes, Route } from 'react-router-dom'
 import { ToastProvider } from './components/Toast'
 import { trackView } from './lib/trackView'
 import { CommandPalette } from './components/CommandPalette'

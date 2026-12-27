@@ -1,4 +1,4 @@
-import { useDocs } from "../lib/lib"
+import { useDocs } from "../lib/usePricing"
 import VoltButton from "../components/VoltButton"
 
 export default function Docs() {

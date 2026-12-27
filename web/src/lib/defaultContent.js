@@ -1,114 +1,189 @@
 export const hero = {
-  tag: "AI API ENGINEERING · $0 FOREVER",
-  title: "Describe the API. Get the spec. Ship the code.",
-  sub: "StaticFlow turns one sentence into a production OpenAPI 3.1 spec, FastAPI code, OWASP security audit, and a pytest suite. No credit card. No GPU. No excuses."
+  headline: 'Describe the API. Get the spec. Ship the code.',
+  subheadline: 'Autonomous API engineering platform. Prompt-to-OpenAPI 3.1, zero-hallucination FastAPI generation, automated OWASP security audits, and continuous synthetic health monitoring.',
+  cta_primary: 'LAUNCH STUDIO →',
+  cta_secondary: 'EXPLORE REGISTRY',
 }
 
-export const stats = ["09 CAPABILITIES LIVE", "20 ON THE MAP", "4GB RAM", "$0 INFRA"]
+export const stats = [
+  { value: '9', label: 'LIVE ENGINES' },
+  { value: '11', label: 'IN PIPELINE' },
+  { value: '0ms', label: 'COLD START' },
+  { value: '$0', label: 'ZERO COST FOREVER' },
+]
 
 export const steps = [
-  { n: "01", t: "DESCRIBE", d: "One sentence in plain English." },
-  { n: "02", t: "GENERATE", d: "Spec, code, tests, audit — in seconds." },
-  { n: "03", t: "SHIP", d: "Copy, download, deploy anywhere." }
+  { step: '01', title: 'Natural Language Prompt', desc: 'Describe endpoints, models, auth, and business logic in plain engineering English.' },
+  { step: '02', title: 'OpenAPI 3.1 Generation', desc: 'Multi-provider AI generates fully compliant schemas with deterministic validation.' },
+  { step: '03', title: 'FastAPI Code & Tests', desc: 'Instant production-ready async Python microservice with full pytest test suite.' },
+  { step: '04', title: 'OWASP Audit & Deploy', desc: 'Automated vulnerability scanner checks against top 10 API threats before shipping.' },
 ]
 
 export const liveFeatures = [
-  { id: "SF-01", title: "Prompt-to-Spec Engine", desc: "One sentence in. Complete OpenAPI 3.1 spec out." },
-  { id: "SF-02", title: "FastAPI Code Generator", desc: "Production Python code generated from your spec." },
-  { id: "SF-03", title: "API Registry", desc: "Every API you build, saved and searchable." },
-  { id: "SF-04", title: "Spec Ingestion", desc: "Drop any OpenAPI file. StaticFlow understands it." },
-  { id: "SF-05", title: "Test Generator", desc: "A full pytest suite, written for you." },
-  { id: "SF-06", title: "OWASP Audit", desc: "Ten security checks, zero config." },
-  { id: "SF-07", title: "API Monitor", desc: "Uptime and latency, checked on demand." },
-  { id: "SF-09", title: "CLI", desc: "Everything from the terminal. python cli.py." },
-  { id: "SF-19", title: "Multi-Provider Failover", desc: "NVIDIA NIM, Groq, Gemini — automatic failover." }
+  { id: 'SF-01', title: 'Prompt-to-Spec Engine', desc: 'Natural language to validated OpenAPI 3.1 schema generation with automatic flow diagramming.', status: 'LIVE' },
+  { id: 'SF-02', title: 'FastAPI Code Generator', desc: 'Turns OpenAPI specs into production-grade Python async microservices with Pydantic models.', status: 'LIVE' },
+  { id: 'SF-03', title: 'API Registry & Catalog', desc: 'Centralized SQLite database with full CRUD operations for versioning and searching API blueprints.', status: 'LIVE' },
+  { id: 'SF-04', title: 'Spec Ingestion Pipeline', desc: 'Import existing OpenAPI 3.0 / 3.1 or Swagger 2.0 JSON files directly into the active workspace.', status: 'LIVE' },
+  { id: 'SF-05', title: 'Automated Test Suite Gen', desc: 'Generates comprehensive pytest suites covering positive paths, edge cases, and 4xx/5xx responses.', status: 'LIVE' },
+  { id: 'SF-06', title: 'OWASP API Security Auditor', desc: 'Analyzes specs for BOLA, broken auth, rate limits, sensitive data leaks, and injectables.', status: 'LIVE' },
+  { id: 'SF-07', title: 'Live Endpoint Health Monitor', desc: 'Runs synthetic HTTP probes against deployed endpoints measuring latency, status codes, and headers.', status: 'LIVE' },
+  { id: 'SF-09', title: 'StaticFlow CLI Engine', desc: 'Full command-line interface to generate specs, export code, and run audits from local terminal.', status: 'LIVE' },
+  { id: 'SF-19', title: 'Multi-Provider Failover', desc: 'NVIDIA NIM (Nemotron 70B), Groq (Llama 3.3 70B), and Gemini 2.0 Flash automatic failover.', status: 'LIVE' },
 ]
 
-export const roadmapFeatures = [
-  { id: "SF-01", title: "Prompt-to-Spec Engine", milestone: "M1", status: "live", desc: "One sentence in. Complete OpenAPI 3.1 spec out." },
-  { id: "SF-02", title: "FastAPI Code Generator", milestone: "M1", status: "live", desc: "Production Python code generated from your spec." },
-  { id: "SF-03", title: "API Registry", milestone: "M1", status: "live", desc: "Every API you build, saved and searchable." },
-  { id: "SF-04", title: "Spec Ingestion", milestone: "M1", status: "live", desc: "Drop any OpenAPI file. StaticFlow understands it." },
-  { id: "SF-05", title: "Test Generator", milestone: "M1", status: "live", desc: "A full pytest suite, written for you." },
-  { id: "SF-06", title: "OWASP Audit", milestone: "M2", status: "live", desc: "Ten security checks, zero config." },
-  { id: "SF-07", title: "API Monitor", milestone: "M2", status: "live", desc: "Uptime and latency, checked on demand." },
-  { id: "SF-08", title: "Rate Limit Designer", milestone: "M2", status: "planned", desc: "Throttling rules from your traffic model." },
-  { id: "SF-09", title: "CLI", milestone: "M2", status: "live", desc: "Everything from the terminal. python cli.py." },
-  { id: "SF-10", title: "Mock Server Generator", milestone: "M2", status: "planned", desc: "A running mock of your API in one click." },
-  { id: "SF-11", title: "SDK Generator", milestone: "M3", status: "planned", desc: "Python and JS clients generated from your spec." },
-  { id: "SF-12", title: "Docs Publisher", milestone: "M3", status: "planned", desc: "Beautiful API docs rendered from your spec." },
-  { id: "SF-13", title: "Contract Testing", milestone: "M3", status: "planned", desc: "Verify consumers never break on deploy." },
-  { id: "SF-14", title: "Schema Diff", milestone: "M3", status: "planned", desc: "See exactly what changed between spec versions." },
-  { id: "SF-15", title: "Deprecation Radar", milestone: "M3", status: "planned", desc: "Track and announce retiring endpoints." },
-  { id: "SF-16", title: "SLA Tracker", milestone: "M4", status: "planned", desc: "Latency and uptime targets, measured." },
-  { id: "SF-17", title: "Lifecycle Management", milestone: "M4", status: "planned", desc: "Versioning from draft to sunset." },
-  { id: "SF-18", title: "Team Workspaces", milestone: "M4", status: "planned", desc: "Shared registries for your whole team." },
-  { id: "SF-19", title: "Multi-Provider Failover", milestone: "M4", status: "live", desc: "NVIDIA NIM, Groq, Gemini — automatic failover." },
-  { id: "SF-20", title: "Analytics Dashboard", milestone: "M4", status: "planned", desc: "Every API metric that matters, one screen." }
+export const roadmap = [
+  { id: 'SF-01', title: 'Prompt-to-Spec Engine', status: 'live', milestone: 'M1' },
+  { id: 'SF-02', title: 'FastAPI Code Generator', status: 'live', milestone: 'M1' },
+  { id: 'SF-03', title: 'API Registry & Catalog', status: 'live', milestone: 'M1' },
+  { id: 'SF-04', title: 'Spec Ingestion Pipeline', status: 'live', milestone: 'M1' },
+  { id: 'SF-05', title: 'Automated Test Suite Gen', status: 'live', milestone: 'M1' },
+  { id: 'SF-06', title: 'OWASP API Security Auditor', status: 'live', milestone: 'M2' },
+  { id: 'SF-07', title: 'Live Endpoint Health Monitor', status: 'live', milestone: 'M2' },
+  { id: 'SF-08', title: 'Interactive API Playground', status: 'planned', milestone: 'M2' },
+  { id: 'SF-09', title: 'StaticFlow CLI Engine', status: 'live', milestone: 'M3' },
+  { id: 'SF-10', title: 'SDK Generator (TS, Go, Python)', status: 'planned', milestone: 'M3' },
+  { id: 'SF-11', title: 'Mock Server Generator', status: 'planned', milestone: 'M3' },
+  { id: 'SF-12', title: 'Postman Collection Export', status: 'planned', milestone: 'M3' },
+  { id: 'SF-13', title: 'GraphQL Schema Converter', status: 'planned', milestone: 'M4' },
+  { id: 'SF-14', title: 'Database Schema Migrator', status: 'planned', milestone: 'M4' },
+  { id: 'SF-15', title: 'API Diff & Breaking Change Detector', status: 'planned', milestone: 'M4' },
+  { id: 'SF-16', title: 'Synthetic Load Testing Engine', status: 'planned', milestone: 'M4' },
+  { id: 'SF-17', title: 'API Lifecycle & Deprecation Tracker', status: 'planned', milestone: 'M4' },
+  { id: 'SF-18', title: 'Webhook Testing Hub', status: 'planned', milestone: 'M4' },
+  { id: 'SF-19', title: 'Multi-Provider Failover', status: 'live', milestone: 'M5' },
+  { id: 'SF-20', title: 'Enterprise RBAC & Workspaces', status: 'planned', milestone: 'M5' },
 ]
 
-export const pricingTiers = [
-  { name: "HOBBYIST", price: "$0", tagline: "For late-night builders.", features: ["All 9 live capabilities", "CLI access", "Community support"], highlighted: false },
-  { name: "ENGINEER", price: "$0", tagline: "For shipping real products.", features: ["Everything in Hobbyist", "Roadmap voting", "Priority fixes"], highlighted: true },
-  { name: "SELF-HOSTED", price: "$0", tagline: "Run it on your own metal.", features: ["Full source access", "Your own AI keys", "Air-gapped friendly"], highlighted: false }
-]
-
-export const prompts = [
-  { label: "E-Commerce Payments API", prompt: "Design a payments API with Stripe webhooks, idempotent charges, and refund endpoints", category: "payments" },
-  { label: "JWT Auth Microservice", prompt: "Design an auth microservice with JWT access/refresh tokens, role-based access, and rate limiting", category: "auth" },
-  { label: "Healthcare FHIR API", prompt: "Design a healthcare API following FHIR standards for patient records and observations", category: "healthcare" },
-  { label: "IoT Telemetry API", prompt: "Design an IoT API for device ingestion, telemetry streaming, and fleet management", category: "iot" }
+export const pricing = [
+  {
+    tier: 'Community',
+    price: '$0',
+    period: 'forever',
+    description: 'For individual developers and open source hackers.',
+    features: [
+      'Unlimited Prompt-to-Spec runs',
+      'FastAPI code generator',
+      'SQLite API Registry access',
+      'OWASP Security Auditor',
+      'Community GitHub support',
+    ],
+    cta: 'GET STARTED FREE',
+    highlight: false,
+  },
+  {
+    tier: 'Hacker Pro',
+    price: '$0',
+    period: 'forever',
+    description: 'For engineers building and shipping production microservices.',
+    features: [
+      'Everything in Community',
+      'Multi-provider LLM failover',
+      'Live Synthetic Health Monitoring',
+      'StaticFlow CLI access',
+      'Automated Pytest suites',
+    ],
+    cta: 'LAUNCH STUDIO →',
+    highlight: true,
+  },
+  {
+    tier: 'Cloud Engine',
+    price: '$0',
+    period: 'forever',
+    description: 'Full platform capabilities powered by HuggingFace ZeroGPU.',
+    features: [
+      'ZeroGPU Cloud acceleration',
+      'Full API Ingestion pipeline',
+      'Supabase CMS & Registry sync',
+      'Voice commands & Assistant',
+      'Priority failover routing',
+    ],
+    cta: 'DEPLOY YOUR SPEC',
+    highlight: false,
+  },
 ]
 
 export const docs = [
-  { slug: "quick-start", title: "Quick Start", content: "## Get running in 60 seconds
-
-1. Clone the repo
-
-`git clone https://github.com/dhruv-005/StaticFlow`
-
-2. Install dependencies
-
-`pip install -r requirements.txt`
-
-3. Add at least one AI provider key to `.env`
-
-4. Launch
-
-`python app.py`
-
-Open `http://localhost:7860` — the Studio is live." },
-  { slug: "cli-usage", title: "CLI Usage", content: "## The terminal is first-class
-
-Generate a spec:
-
-`python cli.py generate "auth api with jwt"`
-
-With code and tests:
-
-`python cli.py generate "payments api" --code --test`
-
-Full pipeline:
-
-`python cli.py generate "iot api" --code --test --security --save`" },
-  { slug: "ai-providers", title: "AI Providers", content: "## Three free providers, automatic failover
-
-NVIDIA NIM — `NVIDIA_API_KEY` — build.nvidia.com
-
-Groq — `GROQ_API_KEY` — console.groq.com
-
-Google Gemini — `GEMINI_API_KEY` — aistudio.google.com
-
-All free tiers. Add any one and StaticFlow works." },
-  { slug: "4gb-guide", title: "The 4GB RAM Guide", content: "## The 4GB Law
-
-This entire platform runs on an i3 laptop with 4GB RAM.
-
-Browser → Vercel (free hosting)
-Content → Supabase (free database)
-AI → HuggingFace ZeroGPU (free GPU)
-
-Your laptop only runs a text editor." }
+  {
+    slug: 'quick-start',
+    title: 'Quick Start',
+    category: 'Getting Started',
+    content: '# Quick Start Guide\\n\\nGet up and running with StaticFlow in under 60 seconds.\\n\\n## 1. Launch Studio\\nNavigate to `/#/studio` or open the HuggingFace Space.\\n\\n## 2. Enter Natural Language Prompt\\nDescribe your API requirements.\\n\\n## 3. Generate OpenAPI 3.1 Spec\\nClick Generate Spec & Flow.\\n\\n## 4. Export FastAPI Microservice\\nExport production-ready async FastAPI code.',
+  },
+  {
+    slug: 'architecture',
+    title: 'System Architecture',
+    category: 'Deep Dive',
+    content: '# StaticFlow Architecture\\n\\nStaticFlow uses a multi-provider AI pipeline with zero credit card requirements.\\n\\n## AI Engine Failover\\n1. NVIDIA NIM (Nemotron 70B)\\n2. Groq (Llama 3.3 70B)\\n3. Google Gemini (Gemini 2.0 Flash)\\n\\n## Client Layer\\nReact 18 + Vite 5 SPA with HashRouter and Terminal Aurora styling.',
+  },
+  {
+    slug: 'cli-guide',
+    title: 'CLI Reference',
+    category: 'Tooling',
+    content: '# StaticFlow CLI\\n\\nRun StaticFlow from your terminal.\\n\\n```bash\\ngit clone https://github.com/dhruv-005/StaticFlow.git\\ncd StaticFlow\\npython cli.py generate --prompt "User auth service with JWT"\\n```',
+  },
 ]
 
-export const cliExample = 'python cli.py generate "auth api with jwt" --code --test --save'
+export const prompts = [
+  {
+    id: 'p1',
+    title: 'Auth & RBAC Microservice',
+    description: 'JWT authentication, refresh tokens, role-based permissions, and password reset flows.',
+    category: 'Security',
+    prompt: 'Design a high-security user authentication API with JWT access and refresh tokens, bcrypt hashing, and role-based access control.',
+  },
+  {
+    id: 'p2',
+    title: 'Stripe Subscription Engine',
+    description: 'Webhooks, recurring billing, seat tiers, and usage-based metering.',
+    category: 'Payments',
+    prompt: 'Create an OpenAPI 3.1 specification for a SaaS billing service handling Stripe webhook verification and subscription lifecycle.',
+  },
+  {
+    id: 'p3',
+    title: 'IoT Telemetry Stream',
+    description: 'High-throughput sensor ingestion, batch queries, and device health status.',
+    category: 'Data',
+    prompt: 'Build an IoT device telemetry API with endpoints for batch sensor metrics ingestion and threshold alert triggers.',
+  },
+]
+
+export const changelog = [
+  {
+    version: 'v1.2.0',
+    date: '2026-12-26',
+    title: 'Terminal Aurora Web Launch & Multi-Provider AI',
+    badge: 'MAJOR',
+    description: 'Launched the complete React 18 web platform with Terminal Aurora design, Supabase CMS, Voice Commands, and HuggingFace Studio integration.',
+    changes: [
+      'Multipage Terminal Aurora React site with 14 components and 9 public pages',
+      'Full Admin CMS for live content and feature management',
+      'Site-wide AI Assistant connected to HuggingFace Gradio Space',
+      'Voice navigation & voice input using Web Speech API',
+      'Three $0 tiers with zero credit card requirement',
+    ],
+  },
+  {
+    version: 'v1.1.0',
+    date: '2026-12-15',
+    title: 'OWASP API Security Auditor & Health Monitoring',
+    badge: 'FEATURE',
+    description: 'Added automated security scanner checking for BOLA and broken authentication.',
+    changes: [
+      'SF-06 OWASP Top 10 API Security Auditor',
+      'SF-07 Synthetic Endpoint Health Monitor with latency tracking',
+      'Automated Pytest test suite generator (SF-05)',
+    ],
+  },
+  {
+    version: 'v1.0.0',
+    date: '2026-12-01',
+    title: 'StaticFlow Engine Core Release',
+    badge: 'RELEASE',
+    description: 'Initial release of Prompt-to-Spec, FastAPI Code Generator, and SQLite API Registry.',
+    changes: [
+      'SF-01 Prompt-to-Spec engine with OpenAPI 3.1 validation',
+      'SF-02 FastAPI async code generator with Pydantic v2 schemas',
+      'SF-03 Centralized API Registry catalog',
+    ],
+  },
+]
