@@ -3,19 +3,26 @@
 @tailwind utilities;
 
 @layer base {
-  * {
+  *, *::before, *::after {
     border-color: #1B2429;
+    box-sizing: border-box;
   }
   html, body {
-    background-color: #060809;
-    color: #E8F1F2;
+    background-color: #060809 !important;
+    color: #E8F1F2 !important;
     font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  #root {
+    min-height: 100vh;
+    background-color: #060809;
+  }
 }
 
-/* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -31,7 +38,6 @@
   background: #00E5C7;
 }
 
-/* Code selection */
 ::selection {
   background-color: #00E5C7;
   color: #060809;

@@ -1,9 +1,14 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx,html}",
+  ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
+        volt: '#00E5C7',
         void: '#060809',
         panel: '#0B0F11',
         raise: '#10161A',
@@ -11,12 +16,11 @@ export default {
         ink: '#E8F1F2',
         mute: '#8CA3AB',
         dim: '#4E636B',
-        volt: '#00E5C7',
         amberglow: '#FFB454',
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'monospace'],
+        sans: ['Space Grotesk', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'monospace'],
       },
     },
   },
