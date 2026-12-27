@@ -1,33 +1,50 @@
-import { useChangelog } from "../lib/usePricing"
-import MonoTag from "../components/MonoTag"
+import React from 'react'
+import { useChangelog } from '../lib/useChangelog'
+import CrosshairCard from '../components/CrosshairCard'
+import MonoTag from '../components/MonoTag'
+import { GitCommit, Tag } from 'lucide-react'
 
-export default function Changelog() {
+export function Changelog() {
   const { changelog } = useChangelog()
 
-  if (!changelog || changelog.length === 0) return null
-
   return (
-    <div className="p-8">
-      <h1 className="font-display font-bold text-2xl">The log.</h1>
+    <div className="space-y-8 pb-12 max-w-4xl mx-auto">
+      <div className="flex items-center justify-between border-b border-line pb-4">
+        <div>
+          <h1 className="text-2xl font-bold text-ink font-sans">SYSTEM RELEASES & CHANGELOG</h1>
+          <p className="text-xs font-mono text-mute mt-1">Audit trail of neural engine upgrades and design system patches</p>
+        </div>
+        <MonoTag variant="volt">AUDIT_LOG_V1.0</MonoTag>
+      </div>
+
       <div className="space-y-6">
-        {changelog.map((entry, i) => (
-          <div key={i} className="relative pl-8 mb-6">
-            <div className="absolute -left-2 top-0 bottom-0 w-px bg-line"></div>
-            <div className="relative">
-              <MonoTag>{entry.version}</MonoTag>
-              <div className="text-mono text-xs text-dim">{entry.date}</div>
-              <h3 className="font-display font-semibold">{entry.title}</h3>
-              {entry.items && entry.items.length > 0 && (
-                <ul className="mt-3 text-volt text-sm">
-                  {entry.items.map((item, j) => (
-                    <li key={j}>&nbsp;&nbsp;✓ {item}</li>
-                  ))}
-                </ul>
-              )}
+        {(changelog || []).map((entry) => (
+          <CrosshairCard key={entry.id} className="p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+              <div className="flex items-center gap-2">
+                <MonoTag variant="volt">{entry.version}</MonoTag>
+                <span className="text-sm font-bold text-ink font-sans">{entry.title}</span>
+              </div>
+              <span className="text-xs font-mono text-dim">{entry.release_date}</span>
             </div>
-          </div>
+
+            <p className="text-xs font-sans text-mute">{entry.description}</p>
+
+            {entry.items && entry.items.length > 0 && (
+              <ul className="space-y-1.5 pt-2">
+                {entry.items.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2 text-xs font-mono text-ink">
+                    <span className="text-volt font-bold select-none">&gt;</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CrosshairCard>
         ))}
       </div>
     </div>
   )
 }
+
+export default Changelog

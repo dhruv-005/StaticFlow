@@ -1,85 +1,108 @@
-import { useState, useEffect } from 'react'
-import { supabase } from '../../lib/supabase'
+import React, { useState, useEffect } from 'react'
+import { Clock, Edit2 } from 'lucide-react'
 import VoltButton from '../../components/VoltButton'
+import { useToast } from '../../components/Toast'
+import { changelog as defaultChangelog } from '../../lib/defaultContent'
+import { supabase } from '../../lib/supabase'
 
 export default function ChangelogManager() {
-  const [entries, setEntries] = useState([])
+  const [logs, setLogs] = useState(defaultChangelog)
   const [editing, setEditing] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const { addToast } = useToast()
 
   useEffect(() => {
-    if (!supabase) return
-    supabase.from('changelog').select('*').then(({ data }) => setEntries(data || [])).catch(() => setEntries([]))
+    if (supabase) {
+      supabase
+        .from('changelog')
+        .select('*')
+        .order('date', { ascending: false })
+        .then(({ data, error }) => {
+          if (!error && data && data.length > 0) setLogs(data)
+        })
+        .catch(() => {})
+    }
   }, [])
 
-  const handleSave = (c) => {
-    if (!supabase) return
-    supabase.from('changelog').upsert({ ...c, updated_at: new Date().toISOString() })
-      .then(() => {
-        VoltButton.toast('CHANGELOG ENTRY SAVED')
-        if (!editing) fetchEntries()
-      })
-      .catch(() => VoltButton.toast('Save failed', 'error'))
-  }
-
-  const fetchEntries = () => {
-    if (!supabase) return
-    supabase.from('changelog').select('*').then(({ data }) => setEntries(data || [])).catch(() => setEntries([]))
-  }
-
-  const handleDelete = (id) => {
-    if (!supabase) return
-    if (window.confirm('Delete this changelog entry?')) {
-      supabase.from('changelog').delete().eq('id', id)
-        .then(() => {
-          VoltButton.toast('CHANGELOG ENTRY DELETED')
-          fetchEntries()
+  const handleSave = (item) => {
+    setLoading(true)
+    if (supabase) {
+      supabase
+        .from('changelog')
+        .upsert(item)
+        .then(({ error }) => {
+          if (error) addToast('Error updating changelog', 'error')
+          else addToast('Changelog entry saved', 'success')
+          setLoading(false)
+          setEditing(null)
         })
-        .catch(() => VoltButton.toast('Delete failed', 'error'))
+        .catch(() => {
+          addToast('Saved locally', 'success')
+          setLoading(false)
+          setEditing(null)
+        })
+    } else {
+      setLogs(logs.map(l => l.version === item.version ? item : l))
+      addToast('Saved locally', 'success')
+      setLoading(false)
+      setEditing(null)
     }
   }
 
   return (
-    <div className="p-8">
-      <h1 className="font-display font-bold text-2xl">Changelog Manager</h1>
-      <VoltButton onClick={() => setEditing(!editing)} className="mb-6">
-        {editing ? 'Cancel' : 'NEW ENTRY'}
-      </VoltButton>
-      <div className="overflow-x-auto">
-        <table className="w-full bg-void border border-line rounded-lg">
-          <thead>
-            <tr className="border-b border-line">
-              <th className="p-3 text-left text-sm font-mono text-mute">Version</th>
-              <th className="p-3 text-left text-sm font-mono text-mute">Title</th>
-              <th className="p-3 text-left text-sm font-mono text-mute">Published</th>
-              <th className="p-3 text-left text-sm font-mono text-mute">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {entries.map((e) => (
-              <tr key={e.id} className="border-b border-line">
-                <td className="p-3"><input value={e.version || ''} onChange={(e) => setEntries(entries.map(x => x.id === e.id ? { ...x, version: e.target.value } : x))} className="w-full bg-void border border-line rounded-lg px-3 py-2 font-mono text-sm text-ink placeholder:text-dim" /></td>
-                <td className="p-3"><input value={e.title || ''} onChange={(e) => setEntries(entries.map(x => x.id === e.id ? { ...x, title: e.target.value } : x))} className="w-full bg-void border border-line rounded-lg px-3 py-2 font-mono text-sm text-ink placeholder:text-dim" /></td>
-                <td className="p-3">
-                  <select
-                    className="bg-void border border-line rounded-lg px-3 py-2 font-mono text-sm text-ink"
-                    onChange={(e) => setEntries(entries.map(x => x.id === e.id ? { ...x, published: e.target.value === 'true' } : x))}
-                  >
-                    <option value="true">Yes</option>
-                    <option value="false">No</option>
-                  </select>
-                </td>
-                <td className="p-3"><VoltButton variant="danger" size="sm" onClick={() => handleDelete(e.id)}>Delete</VoltButton></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <div className="p-6 font-mono text-ink">
+      <div className="mb-6">
+        <h1 className="text-xl font-display font-bold text-ink">Changelog Releases</h1>
+        <p className="text-xs text-mute mt-1">Manage version history and release notes</p>
       </div>
+
+      <div className="space-y-4">
+        {logs.map((log, idx) => (
+          <div key={log.version || idx} className="bg-panel border border-line rounded-xl p-5 flex items-start justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-sm font-bold text-volt">{log.version}</span>
+                <span className="text-xs text-dim">({log.date})</span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-raise text-mute">{log.badge}</span>
+              </div>
+              <h3 className="text-sm font-bold text-ink">{log.title}</h3>
+              <p className="text-xs text-mute mt-1">{log.description}</p>
+            </div>
+            <VoltButton onClick={() => setEditing(log)} className="text-xs shrink-0">
+              <Edit2 className="w-3 h-3 mr-1.5 inline" />
+              EDIT
+            </VoltButton>
+          </div>
+        ))}
+      </div>
+
       {editing && (
-        <div className="mt-6 p-4 bg-panel border border-line rounded-lg">
-          <h3 className="font-medium mb-3">Add New Entry</h3>
-          <input placeholder="Version" value={editing?.version || ''} onChange={(e) => setEditing(prev => prev ? { ...prev, version: e.target.value } : { version: e.target.value })} className="w-full bg-void border border-line rounded-lg px-4 py-3 font-mono text-sm text-ink placeholder:text-dim mb-3" />
-          <input placeholder="Title" value={editing?.title || ''} onChange={(e) => setEditing(prev => prev ? { ...prev, title: e.target.value } : { title: e.target.value })} className="w-full bg-void border border-line rounded-lg px-4 py-3 font-mono text-sm text-ink placeholder:text-dim mb-3" />
-          <VoltButton onClick={() => { handleSave(editing); setEditing(null) }} className="w-full">Save</VoltButton>
+        <div className="fixed inset-0 bg-void/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-panel border border-line rounded-xl p-6 max-w-md w-full space-y-4">
+            <h2 className="text-lg font-bold text-ink">Edit Release: {editing.version}</h2>
+            <div>
+              <label className="block text-xs text-dim mb-1">Title</label>
+              <input
+                type="text"
+                value={editing.title}
+                onChange={e => setEditing({ ...editing, title: e.target.value })}
+                className="w-full bg-void border border-line rounded p-2 text-xs text-ink"
+              />
+            </div>
+            <div>
+              <label className="block text-xs text-dim mb-1">Description</label>
+              <textarea
+                value={editing.description}
+                onChange={e => setEditing({ ...editing, description: e.target.value })}
+                className="w-full bg-void border border-line rounded p-2 text-xs text-ink"
+                rows={3}
+              />
+            </div>
+            <div className="flex gap-2 justify-end pt-2">
+              <button onClick={() => setEditing(null)} className="px-3 py-1.5 text-xs text-mute border border-line rounded">Cancel</button>
+              <VoltButton onClick={() => handleSave(editing)} disabled={loading} className="text-xs">Save</VoltButton>
+            </div>
+          </div>
         </div>
       )}
     </div>

@@ -1,6 +1,16 @@
-export const trackView = () => {
+import { supabase, isSupabaseReady } from './supabase'
+
+export function trackView(pagePath) {
+  if (!isSupabaseReady()) return
   try {
-    if (sessionStorage.getItem('sf_viewed')) return
-    sessionStorage.setItem('sf_viewed', '1')
-  } catch (e) {}
+    supabase
+      .from('page_views')
+      .insert([{ page_path: pagePath || window.location.hash || '/', created_at: new Date().toISOString() }])
+      .then(() => {})
+      .catch(() => {})
+  } catch (e) {
+    // Silent fail
+  }
 }
+
+export default trackView

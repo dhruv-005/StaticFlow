@@ -1,86 +1,116 @@
-import { useState, useEffect } from 'react'
-import { supabase } from '../../lib/supabase'
+import React, { useState, useEffect } from 'react'
+import { Mail, Download, RefreshCw } from 'lucide-react'
 import VoltButton from '../../components/VoltButton'
+import { useToast } from '../../components/Toast'
+import { supabase } from '../../lib/supabase'
 
 export default function NewsletterList() {
   const [subscribers, setSubscribers] = useState([])
   const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    if (!supabase) return
-    supabase.from('newsletter').select('*').order('created_at', { ascending: false }).then(({ data }) => { setSubscribers(data || []); setLoading(false) }).catch(() => setLoading(false))
-  }, [])
-
-  const handleDelete = (id) => {
-    if (!supabase) return
-    if (window.confirm('Delete this subscriber?')) {
-      supabase.from('newsletter').delete().eq('id', id)
-        .then(() => {
-          VoltButton.toast('DELETED')
-          fetchSubscribers()
-        })
-        .catch(() => VoltButton.toast('Delete failed', 'error'))
-    }
-  }
+  const { addToast } = useToast()
 
   const fetchSubscribers = () => {
-    if (!supabase) return
-    supabase.from('newsletter').select('*').order('created_at', { ascending: false }).then(({ data }) => { setSubscribers(data || []); setLoading(false) }).catch(() => setLoading(false))
+    setLoading(true)
+    if (!supabase) {
+      setSubscribers([
+        { id: 1, email: 'dev@staticflow.io', created_at: '2026-12-20T10:00:00Z' },
+        { id: 2, email: 'hacker@terminal.dev', created_at: '2026-12-22T14:30:00Z' },
+        { id: 3, email: 'engineer@cloud.net', created_at: '2026-12-26T09:15:00Z' },
+      ])
+      setLoading(false)
+      return
+    }
+
+    supabase
+      .from('newsletter')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .then(({ data, error }) => {
+        if (error) {
+          addToast('Failed to load subscribers', 'error')
+        } else {
+          setSubscribers(data || [])
+        }
+        setLoading(false)
+      })
+      .catch(() => {
+        setLoading(false)
+      })
   }
 
-  const handleExport = () => {
-    const emails = subscribers.map(s => s.email).filter(Boolean).join('\n')
-    navigator.clipboard.writeText(emails).then(() => {
-      VoltButton.toast('EMAILS COPIED')
-    }).catch(() => {
-      VoltButton.toast('COPY FAILED', 'error')
-    })
-  }
+  useEffect(() => {
+    fetchSubscribers()
+  }, [])
 
-  const handleCSV = () => {
-    const csv = ['email,created_at'].concat(subscribers.map(s => [s.email, s.created_at || '']).map(r => r.join(','))).join('\n')
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'newsletter.csv'
-    a.click()
-    URL.revokeObjectURL(url)
-    VoltButton.toast('CSV EXPORTED')
+  const exportCSV = () => {
+    if (subscribers.length === 0) return
+    const csvContent = 'data:text/csv;charset=utf-8,' + ['Email,Subscribed Date', ...subscribers.map(s => `${s.email},${s.created_at}`)].join('\n')
+    const encodedUri = encodeURI(csvContent)
+    const link = document.createElement('a')
+    link.setAttribute('href', encodedUri)
+    link.setAttribute('download', 'staticflow_subscribers.csv')
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    addToast('Subscribers exported to CSV', 'success')
   }
-
-  if (loading) return null
 
   return (
-    <div className="p-8">
-      <h1 className="font-display font-bold text-2xl">Newsletter List</h1>
-      <div className="flex gap-3 mb-4">
-        <VoltButton onClick={handleExport} className="flex-1 py-2 bg-void border border-line rounded-lg font-mono text-sm text-ink">
-          COPY ALL
-        </VoltButton>
-        <VoltButton onClick={handleCSV} className="flex-1 py-2 bg-void border border-line rounded-lg font-mono text-sm text-ink">
-          EXPORT CSV
-        </VoltButton>
+    <div className="p-6 font-mono">
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h1 className="text-xl font-display font-bold text-ink">Newsletter Dispatches</h1>
+          <p className="text-xs text-mute mt-1">Manage platform release and update subscribers</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={fetchSubscribers}
+            className="p-2 border border-line rounded-lg text-mute hover:text-ink hover:bg-raise transition-colors"
+            title="Refresh list"
+          >
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+          </button>
+          <VoltButton onClick={exportCSV} className="text-xs">
+            <Download className="w-3.5 h-3.5 mr-1.5 inline" />
+            EXPORT CSV
+          </VoltButton>
+        </div>
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full bg-void border border-line rounded-lg">
-          <thead>
-            <tr className="border-b border-line">
-              <th className="p-3 text-left text-sm font-mono text-mute">Email</th>
-              <th className="p-3 text-left text-sm font-mono text-mute">Joined</th>
-              <th className="p-3 text-left text-sm font-mono text-mute">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {subscribers.map((s) => (
-              <tr key={s.id} className="border-b border-line">
-                <td className="p-3 font-mono text-mono">{s.email}</td>
-                <td className="p-3 font-mono text-mono text-sm">{s.created_at || ''}</td>
-                <td className="p-3"><VoltButton variant="danger" size="sm" onClick={() => handleDelete(s.id)}>Delete</VoltButton></td>
+
+      <div className="bg-panel border border-line rounded-xl overflow-hidden">
+        <div className="p-4 border-b border-line flex items-center justify-between bg-raise text-xs text-mute">
+          <div className="flex items-center gap-2">
+            <Mail className="w-4 h-4 text-volt" />
+            <span>Total Subscribers: <strong className="text-ink">{subscribers.length}</strong></span>
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-void/50 border-b border-line text-dim">
+              <tr>
+                <th className="px-4 py-3">EMAIL</th>
+                <th className="px-4 py-3">JOINED DATE</th>
               </tr>
-            ))
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {subscribers.length === 0 ? (
+                <tr>
+                  <td colSpan={2} className="px-4 py-8 text-center text-dim">
+                    {loading ? 'Fetching subscribers...' : 'No subscribers recorded yet.'}
+                  </td>
+                </tr>
+              ) : (
+                subscribers.map((sub, idx) => (
+                  <tr key={sub.id || idx} className="hover:bg-raise/50 transition-colors">
+                    <td className="px-4 py-3 text-ink font-medium">{sub.email}</td>
+                    <td className="px-4 py-3 text-dim">{new Date(sub.created_at).toLocaleDateString()}</td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   )

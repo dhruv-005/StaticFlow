@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { supabase, isSupabaseReady } from './supabase'
+import { changelog as defaultChangelog } from './defaultContent'
 
 export function useChangelog() {
-  const [data, setData] = useState([])
+  const [changelog, setChangelog] = useState(defaultChangelog || [])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -14,16 +15,17 @@ export function useChangelog() {
     supabase
       .from('changelog')
       .select('*')
-      .eq('published', true)
-      .order('created_at', { ascending: false })
-      .then(({ data, error }) => {
-        if (!error && data) {
-          setData(data)
+      .order('release_date', { ascending: false })
+      .then(({ data: rows, error }) => {
+        if (!error && rows && rows.length > 0) {
+          setChangelog(rows)
         }
         setLoading(false)
       })
       .catch(() => setLoading(false))
   }, [])
 
-  return { changelog: data, isLoading: loading }
+  return { changelog, data: changelog, loading }
 }
+
+export default useChangelog

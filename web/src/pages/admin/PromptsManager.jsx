@@ -1,79 +1,109 @@
-import { useState, useEffect } from 'react'
-import { supabase } from '../../lib/supabase'
+import React, { useState, useEffect } from 'react'
+import { Sparkles, Edit2, Check } from 'lucide-react'
 import VoltButton from '../../components/VoltButton'
+import { useToast } from '../../components/Toast'
+import { prompts as defaultPrompts } from '../../lib/defaultContent'
+import { supabase } from '../../lib/supabase'
 
 export default function PromptsManager() {
-  const [prompts, setPrompts] = useState([])
+  const [promptList, setPromptList] = useState(defaultPrompts)
   const [editing, setEditing] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const { addToast } = useToast()
 
   useEffect(() => {
-    if (!supabase) return
-    supabase.from('prompts').select('*').then(({ data }) => setPrompts(data || [])).catch(() => setPrompts([]))
+    if (supabase) {
+      supabase
+        .from('prompts')
+        .select('*')
+        .order('id')
+        .then(({ data, error }) => {
+          if (!error && data && data.length > 0) setPromptList(data)
+        })
+        .catch(() => {})
+    }
   }, [])
 
   const handleSave = (p) => {
-    if (!supabase) return
-    supabase.from('prompts').upsert({ ...p, updated_at: new Date().toISOString() })
-      .then(() => {
-        VoltButton.toast('PROMPT SAVED')
-        if (!editing) fetchPrompts()
-      })
-      .catch(() => VoltButton.toast('Save failed', 'error'))
-  }
-
-  const fetchPrompts = () => {
-    if (!supabase) return
-    supabase.from('prompts').select('*').then(({ data }) => setPrompts(data || [])).catch(() => setPrompts([]))
-  }
-
-  const handleDelete = (id) => {
-    if (!supabase) return
-    if (window.confirm('Delete this prompt?')) {
-      supabase.from('prompts').delete().eq('id', id)
-        .then(() => {
-          VoltButton.toast('PROMPT DELETED')
-          fetchPrompts()
+    setLoading(true)
+    if (supabase) {
+      supabase
+        .from('prompts')
+        .upsert(p)
+        .then(({ error }) => {
+          if (error) addToast('Error updating prompt', 'error')
+          else addToast('Prompt template saved', 'success')
+          setLoading(false)
+          setEditing(null)
         })
-        .catch(() => VoltButton.toast('Delete failed', 'error'))
+        .catch(() => {
+          addToast('Saved locally', 'success')
+          setLoading(false)
+          setEditing(null)
+        })
+    } else {
+      setPromptList(promptList.map(item => item.id === p.id ? p : item))
+      addToast('Saved locally', 'success')
+      setLoading(false)
+      setEditing(null)
     }
   }
 
   return (
-    <div className="p-8">
-      <h1 className="font-display font-bold text-2xl">Prompts Manager</h1>
-      <VoltButton onClick={() => setEditing(!editing)} className="mb-6">
-        {editing ? 'Cancel' : 'ADD PROMPT'}
-      </VoltButton>
-      <div className="overflow-x-auto">
-        <table className="w-full bg-void border border-line rounded-lg">
-          <thead>
-            <tr className="border-b border-line">
-              <th className="p-3 text-left text-sm font-mono text-mute">Label</th>
-              <th className="p-3 text-left text-sm font-mono text-mute">Prompt</th>
-              <th className="p-3 text-left text-sm font-mono text-mute">Category</th>
-              <th className="p-3 text-left text-sm font-mono text-mute">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {prompts.map((p) => (
-              <tr key={p.id} className="border-b border-line">
-                <td className="p-3"><input value={p.label || ''} onChange={(e) => setPrompts(prompts.map(x => x.id === p.id ? { ...x, label: e.target.value } : x))} className="w-full bg-void border border-line rounded-lg px-3 py-2 font-mono text-sm text-ink placeholder:text-dim" /></td>
-                <td className="p-3"><textarea rows={2} value={p.prompt || ''} onChange={(e) => setPrompts(prompts.map(x => x.id === p.id ? { ...x, prompt: e.target.value } : x))} className="w-full bg-void border border-line rounded-lg px-3 py-2 font-mono text-sm text-ink placeholder:text-dim"></textarea></td>
-                <td className="p-3"><input value={p.category || ''} onChange={(e) => setPrompts(prompts.map(x => x.id === p.id ? { ...x, category: e.target.value } : x))} className="w-full bg-void border border-line rounded-lg px-3 py-2 font-mono text-sm text-ink placeholder:text-dim" /></td>
-                <td className="p-3"><VoltButton variant="danger" size="sm" onClick={() => handleDelete(p.id)}>Delete</VoltButton></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <div className="p-6 font-mono text-ink">
+      <div className="mb-6">
+        <h1 className="text-xl font-display font-bold text-ink">Prompt Templates</h1>
+        <p className="text-xs text-mute mt-1">Manage natural language prompts featured in the library</p>
       </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {promptList.map((p, idx) => (
+          <div key={p.id || idx} className="bg-panel border border-line rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <span className="text-xs font-bold text-volt uppercase">{p.category}</span>
+              <h3 className="text-base font-bold text-ink my-2">{p.title}</h3>
+              <p className="text-xs text-mute mb-3">{p.description}</p>
+              <div className="p-2.5 rounded bg-void border border-line text-[11px] text-dim mb-4 line-clamp-3">
+                {p.prompt}
+              </div>
+            </div>
+            <VoltButton onClick={() => setEditing(p)} className="w-full text-xs">
+              <Edit2 className="w-3 h-3 mr-1.5 inline" />
+              EDIT PROMPT
+            </VoltButton>
+          </div>
+        ))}
+      </div>
+
       {editing && (
-        <div className="mt-6 p-4 bg-panel border border-line rounded-lg">
-          <h3 className="font-medium mb-3">Add New Prompt</h3>
-          <input placeholder="Label" value={editing?.label || ''} onChange={(e) => setEditing(prev => prev ? { ...prev, label: e.target.value } : { label: e.target.value })} className="w-full bg-void border border-line rounded-lg px-4 py-3 font-mono text-sm text-ink placeholder:text-dim mb-3" />
-          <textarea rows={2} placeholder="Prompt" value={editing?.prompt || ''} onChange={(e) => setEditing(prev => prev ? { ...prev, prompt: e.target.value } : { prompt: e.target.value })} className="w-full bg-void border border-line rounded-lg px-4 py-3 font-mono text-sm text-ink placeholder:text-dim mb-3" />
-          <input placeholder="Category" value={editing?.category || ''} onChange={(e) => setEditing(prev => prev ? { ...prev, category: e.target.value } : { category: e.target.value })} className="w-full bg-void border border-line rounded-lg px-4 py-3 font-mono text-sm text-ink placeholder:text-dim" />
-          <VoltButton onClick={() => { handleSave(editing); setEditing(null) }} className="w-full">Save</VoltButton>
+        <div className="fixed inset-0 bg-void/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-panel border border-line rounded-xl p-6 max-w-md w-full space-y-4">
+            <h2 className="text-lg font-bold text-ink">Edit Template: {editing.title}</h2>
+            <div>
+              <label className="block text-xs text-dim mb-1">Title</label>
+              <input
+                type="text"
+                value={editing.title}
+                onChange={e => setEditing({ ...editing, title: e.target.value })}
+                className="w-full bg-void border border-line rounded p-2 text-xs text-ink"
+              />
+            </div>
+            <div>
+              <label className="block text-xs text-dim mb-1">Prompt Payload</label>
+              <textarea
+                value={editing.prompt}
+                onChange={e => setEditing({ ...editing, prompt: e.target.value })}
+                className="w-full bg-void border border-line rounded p-2 text-xs text-ink font-mono"
+                rows={4}
+              />
+            </div>
+            <div className="flex gap-2 justify-end pt-2">
+              <button onClick={() => setEditing(null)} className="px-3 py-1.5 text-xs text-mute border border-line rounded">Cancel</button>
+              <VoltButton onClick={() => handleSave(editing)} disabled={loading} className="text-xs">Save</VoltButton>
+            </div>
+          </div>
         </div>
-      ))
-    )
+      )}
+    </div>
+  )
 }

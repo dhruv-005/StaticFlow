@@ -1,44 +1,78 @@
-import { NavLink, Link } from 'react-router-dom'
-import { Home, Terminal, Library, BookOpen, Map, CreditCard, Github } from 'lucide-react'
+import React from 'react'
+import { NavLink } from 'react-router-dom'
+import { Code2, Sparkles, Layers, FileText, Clock, DollarSign, MessageSquare, Shield, X } from 'lucide-react'
 
 const navItems = [
-  { path: '/', label: 'Home', icon: Home },
-  { path: '/studio', label: 'Studio', icon: Terminal },
-  { path: '/library', label: 'Library', icon: Library },
-  { path: '/docs', label: 'Docs', icon: BookOpen },
-  { path: '/roadmap', label: 'Roadmap', icon: Map },
-  { path: '/pricing', label: 'Pricing', icon: CreditCard },
+  { path: '/', label: 'Overview', icon: Code2 },
+  { path: '/studio', label: 'Studio (ZeroGPU)', icon: Sparkles, badge: 'LIVE' },
+  { path: '/library', label: 'API Registry', icon: Layers },
+  { path: '/docs', label: 'Documentation', icon: FileText },
+  { path: '/roadmap', label: 'Roadmap (9/20)', icon: Clock },
+  { path: '/pricing', label: 'Pricing ($0)', icon: DollarSign },
+  { path: '/changelog', label: 'Changelog', icon: Clock },
+  { path: '/feedback', label: 'Feedback', icon: MessageSquare },
+  { path: '/admin', label: 'Admin CMS', icon: Shield },
 ]
 
 export default function Sidebar({ open, onClose }) {
   return (
-    <aside className={`fixed inset-y-0 left-0 w-60 border-r border-line bg-void flex flex-col z-40 transition-transform duration-200 ${open ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0`} aria-label="Main navigation">
-      <div className="p-4 border-b border-line">
-        <Link to="/" className="flex items-center" onClick={onClose}>
-          <span className="text-volt font-mono text-lg">▚</span>
-          <span className="font-mono font-medium tracking-widest text-ink ml-2">STATICFLOW</span>
-        </Link>
-      </div>
-      <nav aria-label="Main navigation" className="flex-1 py-4">
-        {navItems.map(({ path, label, icon: Icon }) => (
-          <NavLink
-            key={path}
-            to={path}
-            end={path === '/'}
-            onClick={onClose}
-            className={({ isActive }) => `flex items-center gap-3 px-4 py-2.5 text-sm relative ${isActive ? 'text-ink' : 'text-mute hover:text-ink hover:bg-raise/50'} aria-current="${isActive ? 'page' : 'false'}`}
-          >
-            <Icon size={18} aria-hidden="true" />
-            <span>{label}</span>
-          </NavLink>
-        ))}
-      </div>
-      <div className="mt-auto border-t border-line p-4">
-        <a href="https://github.com/dhruv-005/StaticFlow" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-mote hover:text-ink">
-          <Github size={16} aria-hidden="true" />
-          <span className="font-mono text-xs">dhruv-005/StaticFlow</span>
-        </a>
-      </div>
-    </aside>
+    <>
+      {open && (
+        <div
+          className="fixed inset-0 z-40 bg-void/80 backdrop-blur-sm lg:hidden"
+          onClick={onClose}
+        />
+      )}
+
+      <aside
+        className={`fixed lg:sticky top-12 z-40 lg:z-10 h-[calc(100vh-3rem)] w-60 shrink-0 border-r border-line bg-panel/95 lg:bg-panel/50 backdrop-blur-md flex flex-col justify-between p-3 transition-transform duration-200 ${
+          open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        }`}
+      >
+        <div className="space-y-1">
+          <div className="flex items-center justify-between px-2 py-1 mb-2 lg:hidden">
+            <span className="text-xs text-dim font-bold">NAVIGATION</span>
+            <button onClick={onClose} className="text-dim hover:text-ink">
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          <nav className="space-y-1" aria-label="Main navigation">
+            {navItems.map(item => {
+              const Icon = item.icon
+              return (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  onClick={onClose}
+                  className={({ isActive }) =>
+                    `relative flex items-center justify-between px-3 py-2 rounded-lg text-xs font-mono transition-colors ${
+                      isActive
+                        ? 'bg-raise text-volt font-bold border border-volt/30'
+                        : 'text-mute hover:text-ink hover:bg-raise/50'
+                    }`
+                  }
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </div>
+                  {item.badge && (
+                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-volt/10 text-volt font-bold border border-volt/30">
+                      {item.badge}
+                    </span>
+                  )}
+                </NavLink>
+              )
+            })}
+          </nav>
+        </div>
+
+        <div className="pt-3 border-t border-line text-[11px] text-dim flex items-center justify-between px-2">
+          <span>StaticFlow Engine</span>
+          <span className="text-volt">v1.2.0</span>
+        </div>
+      </aside>
+    </>
   )
 }

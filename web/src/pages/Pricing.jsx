@@ -1,39 +1,70 @@
-import { usePricing } from "../lib/usePricing"
-import VoltButton from "../components/VoltButton"
-import CrosshairCard from "../components/CrosshairCard"
+import React from 'react'
+import { useNavigate } from 'react-router-dom'
+import { usePricing } from '../lib/usePricing'
+import CrosshairCard from '../components/CrosshairCard'
+import VoltButton from '../components/VoltButton'
+import MonoTag from '../components/MonoTag'
+import { Check, Shield, Zap } from 'lucide-react'
 
-export default function Pricing() {
-  const { pricingTiers } = usePricing()
+export function Pricing() {
+  const navigate = useNavigate()
+  const { tiers } = usePricing()
 
   return (
-    <div>
-      <h1 className="font-display font-bold text-3xl">Everything costs $0.</h1>
-      <p className="text-mute text-lg mt-2">Here's the fine print: there is none.</p>
+    <div className="space-y-12 pb-12">
+      <div className="text-center max-w-2xl mx-auto space-y-4">
+        <MonoTag variant="volt">ZERO OPERATIONAL COST ARCHITECTURE</MonoTag>
+        <h1 className="text-3xl sm:text-4xl font-bold text-ink font-sans">TRANSPARENT TIERING</h1>
+        <p className="text-sm font-sans text-mute">
+          Public tier operates forever free with full access to 9 live neural engines powered by HuggingFace ZeroGPU.
+        </p>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
-        {pricingTiers.map((tier) => (
-          <CrosshairCard key={tier.name} className="">
-            <p className="font-mono text-sm text-mute uppercase">{tier.name}</p>
-            <p className="font-display font-bold text-4xl mt-2">{tier.price}</p>
-            <p className="text-mute text-sm mt-1">{tier.tagline}</p>
-            <div className="mt-4 space-y-1">
-              {tier.features.map((f, i) => (
-                <div key={i} className="flex items-center gap-2 py-1">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18c.5-1 1-1.9 1.5-2.8l2.5-2.5c.38-.38.58-.84.58-1.33 0-.49-.13-.95-.36-1.33l-2.5-2.5c-.37-.38-.84-.58-1.33-.58-.49 0-.95.13-1.33.36L7 14.33c-.38.38-.58.84-.58 1.33 0 .49.13.95.36 1.33l2.5 2.5z"/></svg>
-                  <span className="font-mono text-sm">{f}</span>
-                </div>
-              ))}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {(tiers || []).map((tier) => (
+          <CrosshairCard
+            key={tier.id}
+            className={`p-8 space-y-6 flex flex-col justify-between ${
+              tier.is_popular ? 'border-volt shadow-[0_0_15px_rgba(0,229,199,0.1)]' : ''
+            }`}
+          >
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-bold font-mono text-ink uppercase">{tier.name}</span>
+                {tier.is_popular && <MonoTag variant="volt">POPULAR</MonoTag>}
+              </div>
+
+              <div className="flex items-baseline gap-1">
+                <span className="text-4xl font-bold font-mono text-volt">{tier.price}</span>
+                <span className="text-xs font-mono text-mute">{tier.period ? `/${tier.period}` : ''}</span>
+              </div>
+
+              <p className="text-xs font-sans text-mute leading-relaxed">{tier.desc}</p>
+
+              <div className="border-t border-line pt-4 space-y-2.5">
+                {(tier.features || []).map((feat, idx) => (
+                  <div key={idx} className="flex items-start gap-2 text-xs font-sans text-ink">
+                    <Check className="w-3.5 h-3.5 text-volt mt-0.5 shrink-0" />
+                    <span>{feat}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-            <VoltButton to="/studio" variant="primary" className="mt-6 w-full justify-center">
-              START BUILDING &rarr;
-            </VoltButton>
+
+            <div className="pt-6">
+              <VoltButton
+                variant={tier.is_popular ? 'solid' : 'outline'}
+                className="w-full justify-center text-xs"
+                onClick={() => navigate(tier.cta_link || '/studio')}
+              >
+                <span>{tier.cta || 'Select Plan'}</span>
+              </VoltButton>
+            </div>
           </CrosshairCard>
         ))}
       </div>
-
-      <p className="font-mono text-xs text-dim text-center mt-10">
-        Powered by free tiers: NVIDIA NIM · Groq · Gemini · HuggingFace ZeroGPU
-      </p>
     </div>
   )
 }
+
+export default Pricing

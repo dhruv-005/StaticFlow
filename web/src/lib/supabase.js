@@ -1,12 +1,21 @@
 import { createClient } from '@supabase/supabase-js'
 
-const url = import.meta.env.VITE_SUPABASE_URL
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || ''
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
 
-const isPlaceholder = (v) => !v || v.includes('YOUR_')
+export const isSupabaseReady = () => {
+  return Boolean(
+    supabaseUrl &&
+    supabaseAnonKey &&
+    supabaseUrl.startsWith('https://') &&
+    !supabaseUrl.includes('placeholder') &&
+    supabaseAnonKey.length > 20
+  )
+}
 
-export const supabase = (isPlaceholder(url) || isPlaceholder(key))
-  ? null
-  : createClient(url, key)
+export const supabase = createClient(
+  supabaseUrl || 'https://placeholder.supabase.co',
+  supabaseAnonKey || 'placeholder-anon-key'
+)
 
-export const isSupabaseReady = () => supabase !== null
+export default supabase

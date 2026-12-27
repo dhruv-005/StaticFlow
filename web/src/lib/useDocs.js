@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
 import { supabase, isSupabaseReady } from './supabase'
-import { docs as defaultDocs } from '../lib/defaultContent'
+import { docs as defaultDocs } from './defaultContent'
 
 export function useDocs() {
-  const [data, setData] = useState(defaultDocs)
+  const [docs, setDocs] = useState(defaultDocs || [])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -15,15 +15,17 @@ export function useDocs() {
     supabase
       .from('docs')
       .select('*')
-      .order('sort_order')
-      .then(({ data, error }) => {
-        if (!error && data) {
-          setData(data)
+      .order('sort_order', { ascending: true })
+      .then(({ data: rows, error }) => {
+        if (!error && rows && rows.length > 0) {
+          setDocs(rows)
         }
         setLoading(false)
       })
       .catch(() => setLoading(false))
   }, [])
 
-  return { docs: data, isLoading: loading }
+  return { docs, data: docs, loading }
 }
+
+export default useDocs

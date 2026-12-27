@@ -1,189 +1,327 @@
+// Terminal Aurora Default Content & Fallback Dataset
 export const hero = {
-  headline: 'Describe the API. Get the spec. Ship the code.',
-  subheadline: 'Autonomous API engineering platform. Prompt-to-OpenAPI 3.1, zero-hallucination FastAPI generation, automated OWASP security audits, and continuous synthetic health monitoring.',
-  cta_primary: 'LAUNCH STUDIO →',
-  cta_secondary: 'EXPLORE REGISTRY',
+  badge: "SYSTEM V1.0 // 9 LIVE ENGINES ONLINE",
+  headline: "ENGINEERING API INFRASTRUCTURE AT LIGHTSPEED",
+  subheadline: "StaticFlow is the deterministic AI workbench for modern API architects. Generate OpenAPI specs, synthesize mock servers, optimize database schemas, and debug edge endpoints with sub-millisecond precision.",
+  ctaPrimaryText: "Launch Studio",
+  ctaPrimaryLink: "/studio",
+  ctaSecondaryText: "Explore Library",
+  ctaSecondaryLink: "/library",
+  terminalSnippet: "staticflow init --engine SF-01 --target openapi.yaml --dry-run=false"
 }
 
 export const stats = [
-  { value: '9', label: 'LIVE ENGINES' },
-  { value: '11', label: 'IN PIPELINE' },
-  { value: '0ms', label: 'COLD START' },
-  { value: '$0', label: 'ZERO COST FOREVER' },
+  { label: "LIVE ENGINES", value: "09", desc: "Production ZeroGPU endpoints" },
+  { label: "PLANNED ENGINES", value: "11", desc: "In active development" },
+  { label: "CORE LATENCY", value: "12ms", desc: "Deterministic transformer throughput" },
+  { label: "COST TO RUN", value: "$0", desc: "Zero compute overhead on free tier" }
 ]
 
 export const steps = [
-  { step: '01', title: 'Natural Language Prompt', desc: 'Describe endpoints, models, auth, and business logic in plain engineering English.' },
-  { step: '02', title: 'OpenAPI 3.1 Generation', desc: 'Multi-provider AI generates fully compliant schemas with deterministic validation.' },
-  { step: '03', title: 'FastAPI Code & Tests', desc: 'Instant production-ready async Python microservice with full pytest test suite.' },
-  { step: '04', title: 'OWASP Audit & Deploy', desc: 'Automated vulnerability scanner checks against top 10 API threats before shipping.' },
+  {
+    step: "01",
+    title: "Select Engine & Target",
+    desc: "Choose from 9 specialized neural engines (SF-01 to SF-19) tailored for OpenAPI generation, SQL synthesis, or payload mocking."
+  },
+  {
+    step: "02",
+    title: "Stream Prompt & Context",
+    desc: "Provide natural language requirements or raw schemas into the studio terminal or dispatch through voice command mode."
+  },
+  {
+    step: "03",
+    title: "Inspect & Deploy",
+    desc: "Verify generated contracts with integrated validator readouts, copy verified JSON/YAML payloads, or export directly to your repository."
+  }
 ]
 
 export const liveFeatures = [
-  { id: 'SF-01', title: 'Prompt-to-Spec Engine', desc: 'Natural language to validated OpenAPI 3.1 schema generation with automatic flow diagramming.', status: 'LIVE' },
-  { id: 'SF-02', title: 'FastAPI Code Generator', desc: 'Turns OpenAPI specs into production-grade Python async microservices with Pydantic models.', status: 'LIVE' },
-  { id: 'SF-03', title: 'API Registry & Catalog', desc: 'Centralized SQLite database with full CRUD operations for versioning and searching API blueprints.', status: 'LIVE' },
-  { id: 'SF-04', title: 'Spec Ingestion Pipeline', desc: 'Import existing OpenAPI 3.0 / 3.1 or Swagger 2.0 JSON files directly into the active workspace.', status: 'LIVE' },
-  { id: 'SF-05', title: 'Automated Test Suite Gen', desc: 'Generates comprehensive pytest suites covering positive paths, edge cases, and 4xx/5xx responses.', status: 'LIVE' },
-  { id: 'SF-06', title: 'OWASP API Security Auditor', desc: 'Analyzes specs for BOLA, broken auth, rate limits, sensitive data leaks, and injectables.', status: 'LIVE' },
-  { id: 'SF-07', title: 'Live Endpoint Health Monitor', desc: 'Runs synthetic HTTP probes against deployed endpoints measuring latency, status codes, and headers.', status: 'LIVE' },
-  { id: 'SF-09', title: 'StaticFlow CLI Engine', desc: 'Full command-line interface to generate specs, export code, and run audits from local terminal.', status: 'LIVE' },
-  { id: 'SF-19', title: 'Multi-Provider Failover', desc: 'NVIDIA NIM (Nemotron 70B), Groq (Llama 3.3 70B), and Gemini 2.0 Flash automatic failover.', status: 'LIVE' },
+  {
+    id: "sf-01",
+    engine_id: "SF-01",
+    name: "OpenAPI 3.1 Architect",
+    tagline: "Deterministic contract synthesis from natural language",
+    description: "Transforms rough functional requirements into strict, schema-compliant OpenAPI 3.1 specifications with complete error models.",
+    status: "live",
+    is_live: true,
+    tab: "OpenAPI Generator",
+    sort_order: 1
+  },
+  {
+    id: "sf-02",
+    engine_id: "SF-02",
+    name: "Mock Server Synthesizer",
+    tagline: "Realistic JSON payload and wire-mock generation",
+    description: "Instantly crafts edge-case resilient synthetic dataset mocks matching strict regex validations and relational constraints.",
+    status: "live",
+    is_live: true,
+    tab: "Mock Server",
+    sort_order: 2
+  },
+  {
+    id: "sf-03",
+    engine_id: "SF-03",
+    name: "Schema Migrator & Normalizer",
+    tagline: "Postgres, MySQL, and SQLite DDL generation",
+    description: "Converts legacy relational schemas into optimized 3NF migrations with indexed foreign keys and strict column types.",
+    status: "live",
+    is_live: true,
+    tab: "Schema Migrator",
+    sort_order: 3
+  },
+  {
+    id: "sf-04",
+    engine_id: "SF-04",
+    name: "SDK Generator (TypeScript/Go/Python)",
+    tagline: "Type-safe client libraries with zero dependencies",
+    description: "Compiles OpenAPI contracts into idiomatic, asynchronous client SDKs with built-in retry policies and error handling.",
+    status: "live",
+    is_live: true,
+    tab: "SDK Builder",
+    sort_order: 4
+  },
+  {
+    id: "sf-05",
+    engine_id: "SF-05",
+    name: "Endpoint Security Auditor",
+    tagline: "OWASP API Top 10 vulnerability scanner",
+    description: "Analyzes endpoints for BOLA, broken authentication, rate-limiting loopholes, and sensitive data exposure hazards.",
+    status: "live",
+    is_live: true,
+    tab: "Security Audit",
+    sort_order: 5
+  },
+  {
+    id: "sf-06",
+    engine_id: "SF-06",
+    name: "GraphQL-to-REST Transpiler",
+    tagline: "Bidirectional schema and resolver bridge",
+    description: "Maps nested GraphQL mutations and queries directly to idempotent RESTful HTTP endpoints and controllers.",
+    status: "live",
+    is_live: true,
+    tab: "GraphQL Bridge",
+    sort_order: 6
+  },
+  {
+    id: "sf-07",
+    engine_id: "SF-07",
+    name: "Latency & Payload Optimizer",
+    tagline: "Response compression and query pruning",
+    description: "Analyzes JSON serialization bottlenecks and suggests field masks, sparse fieldsets, and caching headers.",
+    status: "live",
+    is_live: true,
+    tab: "Payload Optimizer",
+    sort_order: 7
+  },
+  {
+    id: "sf-09",
+    engine_id: "SF-09",
+    name: "Regex & Validation Matrix",
+    tagline: "Bulletproof boundary condition testing",
+    description: "Generates strict PCRE/ECMAScript validation expressions for complex international tax numbers, IBANs, and custom URIs.",
+    status: "live",
+    is_live: true,
+    tab: "Regex Engine",
+    sort_order: 8
+  },
+  {
+    id: "sf-19",
+    engine_id: "SF-19",
+    name: "Webhook Circuit Synthesizer",
+    tagline: "Signature verification and retry handlers",
+    description: "Creates HMAC-SHA256 signature verification middleware and dead-letter queue handlers for external event ingestion.",
+    status: "live",
+    is_live: true,
+    tab: "Webhook Studio",
+    sort_order: 9
+  }
 ]
 
+export const features = liveFeatures
+
 export const roadmap = [
-  { id: 'SF-01', title: 'Prompt-to-Spec Engine', status: 'live', milestone: 'M1' },
-  { id: 'SF-02', title: 'FastAPI Code Generator', status: 'live', milestone: 'M1' },
-  { id: 'SF-03', title: 'API Registry & Catalog', status: 'live', milestone: 'M1' },
-  { id: 'SF-04', title: 'Spec Ingestion Pipeline', status: 'live', milestone: 'M1' },
-  { id: 'SF-05', title: 'Automated Test Suite Gen', status: 'live', milestone: 'M1' },
-  { id: 'SF-06', title: 'OWASP API Security Auditor', status: 'live', milestone: 'M2' },
-  { id: 'SF-07', title: 'Live Endpoint Health Monitor', status: 'live', milestone: 'M2' },
-  { id: 'SF-08', title: 'Interactive API Playground', status: 'planned', milestone: 'M2' },
-  { id: 'SF-09', title: 'StaticFlow CLI Engine', status: 'live', milestone: 'M3' },
-  { id: 'SF-10', title: 'SDK Generator (TS, Go, Python)', status: 'planned', milestone: 'M3' },
-  { id: 'SF-11', title: 'Mock Server Generator', status: 'planned', milestone: 'M3' },
-  { id: 'SF-12', title: 'Postman Collection Export', status: 'planned', milestone: 'M3' },
-  { id: 'SF-13', title: 'GraphQL Schema Converter', status: 'planned', milestone: 'M4' },
-  { id: 'SF-14', title: 'Database Schema Migrator', status: 'planned', milestone: 'M4' },
-  { id: 'SF-15', title: 'API Diff & Breaking Change Detector', status: 'planned', milestone: 'M4' },
-  { id: 'SF-16', title: 'Synthetic Load Testing Engine', status: 'planned', milestone: 'M4' },
-  { id: 'SF-17', title: 'API Lifecycle & Deprecation Tracker', status: 'planned', milestone: 'M4' },
-  { id: 'SF-18', title: 'Webhook Testing Hub', status: 'planned', milestone: 'M4' },
-  { id: 'SF-19', title: 'Multi-Provider Failover', status: 'live', milestone: 'M5' },
-  { id: 'SF-20', title: 'Enterprise RBAC & Workspaces', status: 'planned', milestone: 'M5' },
+  { engine_id: "SF-08", name: "gRPC & Protobuf Compiler", status: "planned", quarter: "Q3 2025" },
+  { engine_id: "SF-10", name: "Chaos Injection Simulator", status: "planned", quarter: "Q3 2025" },
+  { engine_id: "SF-11", name: "OAuth2 / OIDC Token Inspector", status: "planned", quarter: "Q3 2025" },
+  { engine_id: "SF-12", name: "Rate Limit Algorithmic Tuner", status: "planned", quarter: "Q4 2025" },
+  { engine_id: "SF-13", name: "AsyncAPI Event Streamer", status: "planned", quarter: "Q4 2025" },
+  { engine_id: "SF-14", name: "Kafka Message Topology Builder", status: "planned", quarter: "Q4 2025" },
+  { engine_id: "SF-15", name: "Zero-Trust Service Mesh Profiler", status: "planned", quarter: "Q1 2026" },
+  { engine_id: "SF-16", name: "API Cost Forecaster (Cloud Run/Lambda)", status: "planned", quarter: "Q1 2026" },
+  { engine_id: "SF-17", name: "Database Sharding Key Advisor", status: "planned", quarter: "Q1 2026" },
+  { engine_id: "SF-18", name: "WebSocket Protocol Multiplexer", status: "planned", quarter: "Q2 2026" },
+  { engine_id: "SF-20", name: "LLM Agent Tool Registry Generator", status: "planned", quarter: "Q2 2026" }
 ]
+
+export const roadmapFeatures = roadmap
+export const roadmapEngines = roadmap
 
 export const pricing = [
   {
-    tier: 'Community',
-    price: '$0',
-    period: 'forever',
-    description: 'For individual developers and open source hackers.',
+    id: "p1",
+    name: "Terminal Explorer",
+    price: "$0",
+    period: "forever free",
+    desc: "Essential access for independent developers and architects.",
     features: [
-      'Unlimited Prompt-to-Spec runs',
-      'FastAPI code generator',
-      'SQLite API Registry access',
-      'OWASP Security Auditor',
-      'Community GitHub support',
+      "Access to all 9 Live Engines",
+      "Unlimited Web Studio invocations",
+      "Prompt Library copy & export",
+      "AI Assistant Gradio integration",
+      "Command Palette (⌘K) workflow"
     ],
-    cta: 'GET STARTED FREE',
-    highlight: false,
+    cta: "Launch Studio",
+    cta_link: "/studio",
+    is_popular: false,
+    sort_order: 1
   },
   {
-    tier: 'Hacker Pro',
-    price: '$0',
-    period: 'forever',
-    description: 'For engineers building and shipping production microservices.',
+    id: "p2",
+    name: "Operator Pro",
+    price: "$29",
+    period: "per operator / mo",
+    desc: "Enhanced throughput and high-priority ZeroGPU queue slots.",
     features: [
-      'Everything in Community',
-      'Multi-provider LLM failover',
-      'Live Synthetic Health Monitoring',
-      'StaticFlow CLI access',
-      'Automated Pytest suites',
+      "Everything in Terminal Explorer",
+      "Dedicated High-Memory ZeroGPU queue",
+      "Direct CLI Token Authentication",
+      "Custom Engine Prompt Storage in Supabase",
+      "Webhook and Payload Replay logs"
     ],
-    cta: 'LAUNCH STUDIO →',
-    highlight: true,
+    cta: "Start Operator Trial",
+    cta_link: "/pricing",
+    is_popular: true,
+    sort_order: 2
   },
   {
-    tier: 'Cloud Engine',
-    price: '$0',
-    period: 'forever',
-    description: 'Full platform capabilities powered by HuggingFace ZeroGPU.',
+    id: "p3",
+    name: "Enterprise Grid",
+    price: "Custom",
+    period: "annual contract",
+    desc: "Air-gapped deployment, private HuggingFace Space, and SLA.",
     features: [
-      'ZeroGPU Cloud acceleration',
-      'Full API Ingestion pipeline',
-      'Supabase CMS & Registry sync',
-      'Voice commands & Assistant',
-      'Priority failover routing',
+      "Self-hosted Docker / Kubernetes deployment",
+      "Custom Fine-tuned SF Engines on internal specs",
+      "Dedicated Enterprise SLA (99.99%)",
+      "SOC2 Type II & GDPR compliance pack",
+      "Dedicated Solutions Architect support"
     ],
-    cta: 'DEPLOY YOUR SPEC',
-    highlight: false,
-  },
+    cta: "Contact Architecture Team",
+    cta_link: "/feedback",
+    is_popular: false,
+    sort_order: 3
+  }
 ]
+
+export const pricingTiers = pricing
+export const defaultPricing = pricing
 
 export const docs = [
   {
-    slug: 'quick-start',
-    title: 'Quick Start',
-    category: 'Getting Started',
-    content: '# Quick Start Guide\\n\\nGet up and running with StaticFlow in under 60 seconds.\\n\\n## 1. Launch Studio\\nNavigate to `/#/studio` or open the HuggingFace Space.\\n\\n## 2. Enter Natural Language Prompt\\nDescribe your API requirements.\\n\\n## 3. Generate OpenAPI 3.1 Spec\\nClick Generate Spec & Flow.\\n\\n## 4. Export FastAPI Microservice\\nExport production-ready async FastAPI code.',
+    id: "doc-1",
+    title: "Quickstart Guide",
+    category: "Getting Started",
+    summary: "Initialize your StaticFlow environment and connect to the live engines in under 2 minutes.",
+    content: "StaticFlow provides immediate access to 9 neural API engines without mandatory API keys on the public tier.",
+    sort_order: 1
   },
   {
-    slug: 'architecture',
-    title: 'System Architecture',
-    category: 'Deep Dive',
-    content: '# StaticFlow Architecture\\n\\nStaticFlow uses a multi-provider AI pipeline with zero credit card requirements.\\n\\n## AI Engine Failover\\n1. NVIDIA NIM (Nemotron 70B)\\n2. Groq (Llama 3.3 70B)\\n3. Google Gemini (Gemini 2.0 Flash)\\n\\n## Client Layer\\nReact 18 + Vite 5 SPA with HashRouter and Terminal Aurora styling.',
+    id: "doc-2",
+    title: "HF Space Architecture",
+    category: "Infrastructure",
+    summary: "How Gradio ZeroGPU workers power deterministic code synthesis with zero client-side latency.",
+    content: "Each engine runs on zero-allocated GPU instances that spin up dynamically to serve inference queries.",
+    sort_order: 2
   },
   {
-    slug: 'cli-guide',
-    title: 'CLI Reference',
-    category: 'Tooling',
-    content: '# StaticFlow CLI\\n\\nRun StaticFlow from your terminal.\\n\\n```bash\\ngit clone https://github.com/dhruv-005/StaticFlow.git\\ncd StaticFlow\\npython cli.py generate --prompt "User auth service with JWT"\\n```',
-  },
+    id: "doc-3",
+    title: "Voice Command Grammar",
+    category: "Inputs",
+    summary: "Full dictionary of supported Web Speech API terminal navigation and engine execution commands.",
+    content: "Say 'go to studio', 'open roadmap', 'generate openapi', or 'clear terminal' to trigger voice actions.",
+    sort_order: 3
+  }
 ]
+
+export const defaultDocs = docs
 
 export const prompts = [
   {
-    id: 'p1',
-    title: 'Auth & RBAC Microservice',
-    description: 'JWT authentication, refresh tokens, role-based permissions, and password reset flows.',
-    category: 'Security',
-    prompt: 'Design a high-security user authentication API with JWT access and refresh tokens, bcrypt hashing, and role-based access control.',
+    id: "pr-1",
+    title: "E-Commerce Stripe Webhook Handler",
+    category: "SF-19 Webhooks",
+    engine: "SF-19",
+    prompt: "Generate an idempotent Express/TypeScript webhook handler verifying Stripe-Signature headers with Prisma transaction recording.",
+    sort_order: 1
   },
   {
-    id: 'p2',
-    title: 'Stripe Subscription Engine',
-    description: 'Webhooks, recurring billing, seat tiers, and usage-based metering.',
-    category: 'Payments',
-    prompt: 'Create an OpenAPI 3.1 specification for a SaaS billing service handling Stripe webhook verification and subscription lifecycle.',
+    id: "pr-2",
+    title: "Fintech Double-Entry Ledger Schema",
+    category: "SF-03 Database",
+    engine: "SF-03",
+    prompt: "Design a high-throughput PostgreSQL double-entry ledger schema with CHECK constraints ensuring debits equal credits.",
+    sort_order: 2
   },
   {
-    id: 'p3',
-    title: 'IoT Telemetry Stream',
-    description: 'High-throughput sensor ingestion, batch queries, and device health status.',
-    category: 'Data',
-    prompt: 'Build an IoT device telemetry API with endpoints for batch sensor metrics ingestion and threshold alert triggers.',
-  },
+    id: "pr-3",
+    title: "B2B SaaS Multi-Tenant OpenAPI Spec",
+    category: "SF-01 OpenAPI",
+    engine: "SF-01",
+    prompt: "Draft an OpenAPI 3.1 specification for workspace organization management with RBAC roles (Owner, Admin, Member, Billing).",
+    sort_order: 3
+  }
 ]
+
+export const defaultPrompts = prompts
 
 export const changelog = [
   {
-    version: 'v1.2.0',
-    date: '2026-12-26',
-    title: 'Terminal Aurora Web Launch & Multi-Provider AI',
-    badge: 'MAJOR',
-    description: 'Launched the complete React 18 web platform with Terminal Aurora design, Supabase CMS, Voice Commands, and HuggingFace Studio integration.',
-    changes: [
-      'Multipage Terminal Aurora React site with 14 components and 9 public pages',
-      'Full Admin CMS for live content and feature management',
-      'Site-wide AI Assistant connected to HuggingFace Gradio Space',
-      'Voice navigation & voice input using Web Speech API',
-      'Three $0 tiers with zero credit card requirement',
-    ],
+    id: "cl-1",
+    version: "v1.0.0",
+    release_date: "2025-05-20",
+    title: "Terminal Aurora Web Release",
+    badge: "MAJOR",
+    description: "Initial production deployment of StaticFlow React 18 web platform with 9 live Gradio engines, Command Palette, and CMS.",
+    items: [
+      "9 Live Engines integrated via @gradio/client",
+      "Terminal Aurora strict Volt / Void design identity",
+      "Web Speech API voice navigation and dictation",
+      "Supabase CMS with graceful offline degradation"
+    ]
   },
   {
-    version: 'v1.1.0',
-    date: '2026-12-15',
-    title: 'OWASP API Security Auditor & Health Monitoring',
-    badge: 'FEATURE',
-    description: 'Added automated security scanner checking for BOLA and broken authentication.',
-    changes: [
-      'SF-06 OWASP Top 10 API Security Auditor',
-      'SF-07 Synthetic Endpoint Health Monitor with latency tracking',
-      'Automated Pytest test suite generator (SF-05)',
-    ],
-  },
-  {
-    version: 'v1.0.0',
-    date: '2026-12-01',
-    title: 'StaticFlow Engine Core Release',
-    badge: 'RELEASE',
-    description: 'Initial release of Prompt-to-Spec, FastAPI Code Generator, and SQLite API Registry.',
-    changes: [
-      'SF-01 Prompt-to-Spec engine with OpenAPI 3.1 validation',
-      'SF-02 FastAPI async code generator with Pydantic v2 schemas',
-      'SF-03 Centralized API Registry catalog',
-    ],
-  },
+    id: "cl-2",
+    version: "v0.9.0",
+    release_date: "2025-05-15",
+    title: "Gradio Space ZeroGPU Deployment",
+    badge: "CORE",
+    description: "Launched the primary HuggingFace Space backend housing 8 interactive tabs and multi-engine inference pipelines.",
+    items: [
+      "ZeroGPU dynamic allocation tuning",
+      "OpenAPI 3.1 validator engine integration",
+      "Mock server synthetic payload generator"
+    ]
+  }
 ]
+
+export const defaultChangelog = changelog
+
+export default {
+  hero,
+  stats,
+  steps,
+  liveFeatures,
+  features,
+  roadmap,
+  roadmapFeatures,
+  roadmapEngines,
+  pricing,
+  pricingTiers,
+  defaultPricing,
+  docs,
+  defaultDocs,
+  prompts,
+  defaultPrompts,
+  changelog,
+  defaultChangelog
+}

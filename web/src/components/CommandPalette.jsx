@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Search, CornerDownLeft, Sparkles, FileText, Code2, Layers, DollarSign, MessageSquare, Shield, Clock } from 'lucide-react'
 
-export default function CommandPalette({ open, onClose }) {
+export function CommandPalette({ open, onClose }) {
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
   const navigate = useNavigate()
@@ -68,7 +68,10 @@ export default function CommandPalette({ open, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 px-4 bg-void/80 backdrop-blur-sm" onClick={onClose}>
-      <div className="w-full max-w-xl bg-panel border border-line rounded-xl shadow-2xl overflow-hidden" onClick={e => e.stopPropagation()}>
+      <div
+        className="w-full max-w-xl bg-panel border border-line rounded-xl shadow-2xl overflow-hidden"
+        onClick={e => e.stopPropagation()}
+      >
         <div className="flex items-center px-4 py-3 border-b border-line gap-3">
           <Search className="w-4 h-4 text-mute" />
           <input
@@ -76,10 +79,10 @@ export default function CommandPalette({ open, onClose }) {
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="Type a command or search..."
+            placeholder="Type a command or search pages..."
             className="flex-1 bg-transparent text-ink placeholder-dim text-sm focus:outline-none font-mono"
           />
-          <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono bg-raise border border-line text-mite rounded">
+          <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono bg-raise border border-line text-mute rounded">
             ESC
           </kbd>
         </div>
@@ -101,18 +104,19 @@ export default function CommandPalette({ open, onClose }) {
                     onClose()
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left transition-colors font-mono text-sm ${
-                    isSelected ? 'bg-raise border border-volt/30 text-ink' : 'text-mite hover:text-ink'
-                  }">
-                    <div className="flex items-center gap-3">
-                      <div className={`p-1.5 rounded ${isSelected ? 'text-volt bg-volt/10' : 'text-dim bg-void'}`}>
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className={`text-sm ${isSelected ? 'text-volt font-medium' : 'text-ink'}`}>{item.title}</div>
-                        <div className="text-xs text-dim">{item.subtitle}</div>
-                      </div>
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left transition-colors font-mono text-sm ${
+                    isSelected ? 'bg-raise border border-volt/30 text-ink' : 'text-mute hover:text-ink'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className={`p-1.5 rounded ${isSelected ? 'text-volt bg-volt/10' : 'text-dim bg-void'}`}>
+                      <Icon className="w-4 h-4" />
                     </div>
+                    <div>
+                      <div className={`text-sm ${isSelected ? 'text-volt font-medium' : 'text-ink'}`}>{item.title}</div>
+                      <div className="text-xs text-dim">{item.subtitle}</div>
+                    </div>
+                  </div>
                   {isSelected && <CornerDownLeft className="w-3.5 h-3.5 text-volt" />}
                 </button>
               )
@@ -128,3 +132,5 @@ export default function CommandPalette({ open, onClose }) {
     </div>
   )
 }
+
+export default CommandPalette

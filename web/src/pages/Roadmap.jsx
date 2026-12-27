@@ -1,50 +1,69 @@
-import { useRoadmap } from "../lib/usePricing"
-import MonoTag from "../components/MonoTag"
+import React from 'react'
+import { useFeatures } from '../lib/useFeatures'
+import MonoTag from '../components/MonoTag'
+import CrosshairCard from '../components/CrosshairCard'
+import Blueprint from '../components/Blueprint'
+import { CheckCircle2, Clock, Sparkles } from 'lucide-react'
 
-const milestones = { M1: "FOUNDATION", M2: "INTELLIGENCE", M3: "ENTERPRISE", M4: "PRODUCTION" }
-
-export default function Roadmap() {
-  const { roadmapFeatures } = useRoadmap()
-
-  const grouped = roadmapFeatures.reduce((acc, f) => {
-    if (!acc[f.milestone]) acc[f.milestone] = []
-    acc[f.milestone].push(f)
-    return acc
-  }, {})
-
-  const liveCount = roadmapFeatures.filter(f => f.status === 'live').length
-  const plannedCount = roadmapFeatures.filter(f => f.status === 'planned').length
+export function Roadmap() {
+  const { live, roadmap } = useFeatures()
 
   return (
-    <div>
-      <h1 className="font-display font-bold text-3xl">The map. All twenty.</h1>
-      <p className="font-mono text-sm text-mute mt-2">
-        {String(liveCount).padStart(2, "0")} LIVE ·
-        {String(plannedCount).padStart(2, "0")} QUEUED
-      </p>
-
-      {Object.entries(grouped).map(([milestone, features]) => (
-        <div key={milestone}>
-          <p className="font-mono text-sm text-dim mt-10 mb-4">
-            {milestone} · {milestones[milestone]}
-          </p>
-          <div className="space-y-0">
-            {features.map((f) => (
-              <div
-                key={f.id}
-                className={`flex items-center gap-4 py-3 border-b border-line ${f.status === 'live' ? 'border-l-2 border-l-volt pl-3' : ''}`}
-              >
-                <MonoTag>{f.id}</MonoTag>
-                <span className="font-display font-medium">{f.title}</span>
-                <span className="text-mute text-sm flex-1">{f.desc}</span>
-                <MonoTag variant={f.status === 'live' ? 'live' : 'default'}>
-                  {f.status.toUpperCase()}
-                </MonoTag>
-              </div>
-            ))}
-          </div>
+    <div className="space-y-12 pb-12">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+        <div>
+          <h1 className="text-2xl font-bold text-ink font-sans">ENGINE SPECIFICATION MATRIX (20)</h1>
+          <p className="text-xs font-mono text-mute mt-1">9 Production ZeroGPU Engines // 11 Scheduled Engines</p>
         </div>
-      ))}
+        <div className="flex items-center gap-2">
+          <MonoTag variant="volt">09 LIVE</MonoTag>
+          <MonoTag variant="dim">11 PLANNED</MonoTag>
+        </div>
+      </div>
+
+      {/* Live Engines Section */}
+      <div className="space-y-4">
+        <h2 className="text-sm font-mono text-volt uppercase tracking-wider flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4" />
+          <span>PRODUCTION LIVE ENGINES (SF-01 TO SF-19)</span>
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {(live || []).map((item) => (
+            <CrosshairCard key={item.id || item.engine_id} className="p-4 space-y-2">
+              <div className="flex items-center justify-between">
+                <MonoTag variant="volt">{item.engine_id}</MonoTag>
+                <span className="text-[10px] font-mono text-volt bg-volt/10 px-2 py-0.5 rounded border border-volt/20">LIVE</span>
+              </div>
+              <div className="text-sm font-bold text-ink font-sans">{item.name}</div>
+              <div className="text-xs font-sans text-mute">{item.tagline || item.description}</div>
+            </CrosshairCard>
+          ))}
+        </div>
+      </div>
+
+      {/* Planned Engines Section */}
+      <div className="space-y-4">
+        <h2 className="text-sm font-mono text-mute uppercase tracking-wider flex items-center gap-2">
+          <Clock className="w-4 h-4 text-dim" />
+          <span>PLANNED & IN-DEVELOPMENT PIPELINE (11 ENGINES)</span>
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {(roadmap || []).map((item) => (
+            <CrosshairCard key={item.engine_id} className="p-4 space-y-2 border-line/60 bg-panel/40">
+              <div className="flex items-center justify-between">
+                <MonoTag variant="dim">{item.engine_id}</MonoTag>
+                <span className="text-[10px] font-mono text-dim border border-line px-2 py-0.5 rounded">{item.quarter || 'PLANNED'}</span>
+              </div>
+              <div className="text-sm font-bold text-mute font-sans">{item.name}</div>
+              <div className="text-xs font-mono text-dim">Deterministic transformer pipeline in training</div>
+            </CrosshairCard>
+          ))}
+        </div>
+      </div>
     </div>
   )
 }
+
+export default Roadmap

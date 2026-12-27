@@ -1,134 +1,67 @@
-import { useState, useEffect } from 'react'
-import { supabase } from '../../lib/supabase'
+import React, { useState, useEffect } from 'react'
+import { Layers, CheckCircle2, Clock } from 'lucide-react'
 import VoltButton from '../../components/VoltButton'
-import CrosshairCard from '../../components/CrosshairCard'
+import { useToast } from '../../components/Toast'
+import { liveFeatures as defaultLive, roadmap as defaultRoadmap } from '../../lib/defaultContent'
+import { supabase } from '../../lib/supabase'
 
 export default function FeaturesManager() {
-  const [features, setFeatures] = useState([])
-  const [editing, setEditing] = useState(null)
+  const [features, setFeatures] = useState(defaultRoadmap)
+  const { addToast } = useToast()
 
   useEffect(() => {
-    if (!supabase) return
-    supabase.from('features').select('*').then(({ data }) => setFeatures(data || [])).catch(() => setFeatures([]))
+    if (supabase) {
+      supabase
+        .from('features')
+        .select('*')
+        .order('id')
+        .then(({ data, error }) => {
+          if (!error && data && data.length > 0) setFeatures(data)
+        })
+        .catch(() => {})
+    }
   }, [])
 
-  const handleSave = (f) => {
-    if (!supabase) return
-    supabase.from('features').upsert({ ...f, updated_at: new Date().toISOString() })
-      .then(() => {
-        VoltButton.toast('FEATURE SAVED')
-        if (!editing) fetchFeatures()
-      })
-      .catch(() => VoltButton.toast('Save failed', 'error'))
-  }
-
-  const fetchFeatures = () => {
-    if (!supabase) return
-    supabase.from('features').select('*').then(({ data }) => setFeatures(data || [])).catch(() => setFeatures([]))
-  }
-
-  const handleDelete = (id) => {
-    if (!supabase) return
-    if (window.confirm('Delete this feature?')) {
-      supabase.from('features').delete().eq('id', id)
-        .then(() => {
-          VoltButton.toast('FEATURE DELETED')
-          fetchFeatures()
-        })
-        .catch(() => VoltButton.toast('Delete failed', 'error'))
+  const toggleStatus = (f) => {
+    const nextStatus = f.status === 'live' ? 'planned' : 'live'
+    const updated = { ...f, status: nextStatus }
+    if (supabase) {
+      supabase.from('features').upsert(updated).then(() => {}).catch(() => {})
     }
+    setFeatures(features.map(item => item.id === f.id ? updated : item))
+    addToast(`Feature ${f.id} status set to ${nextStatus.toUpperCase()}`, 'info')
   }
 
   return (
-    <div className="p-8">
-      <h1 className="font-display font-bold text-2xl">Features Manager</h1>
-      <VoltButton onClick={() => setEditing(!editing)} className="mb-6">
-        {editing ? 'Cancel' : 'ADD FEATURE'}
-      </VoltButton>
-      <div className="overflow-x-auto">
-        <table className="w-full bg-void border border-line rounded-lg">
-          <thead>
-            <tr className="border-b border-line">
-              <th className="p-3 text-left text-sm font-mono text-mute">ID</th>
-              <th className="p-3 text-left text-sm font-mono text-mute">Title</th>
-              <th className="p-3 text-left text-sm font-mono text-mute">Milestone</th>
-              <th className="p-3 text-left text-sm font-mono text-mute">Status</th>
-              <th className="p-3 text-left text-sm font-mono text-mute">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {features.map((f) => (
-              <tr key={f.id} className="border-b border-line">
-                <td className="p-3 font-mono text-mute">{f.id}</td>
-                <td className="p-3">
-                  <input
-                    value={f.title || ''}
-                    onChange={(e) => setFeatures(features.map(x => x.id === f.id ? { ...x, title: e.target.value } : x))}
-                    className="w-full bg-void border border-line rounded-lg px-3 py-2 font-mono text-sm text-ink placeholder:text-dim"
-                  />
-                </td>
-                <td className="p-3">
-                  <select
-                    className="bg-void border border-line rounded-lg px-3 py-2 font-mono text-sm text-ink"
-                    onChange={(e) => setFeatures(features.map(x => x.id === f.id ? { ...x, milestone: e.target.value } : x))}
-                  >
-                    <option value="M1">M1</option>
-                    <option value="M2">M2</option>
-                    <option value="M3">M3</option>
-                    <option value="M4">M4</option>
-                  </select>
-                </td>
-                <td className="p-3">
-                  <select
-                    className="bg-void border border-line rounded-lg px-3 py-2 font-mono text-sm text-ink"
-                    onChange={(e) => setFeatures(features.map(x => x.id === f.id ? { ...x, status: e.target.value } : x))}
-                  >
-                    <option value="live">Live</option>
-                    <option value="in-progress">In Progress</option>
-                    <option value="planned">Planned</option>
-                  </select>
-                </td>
-                <td className="p-3">
-                  <VoltButton variant="danger" size="sm" onClick={() => handleDelete(f.id)}>
-                    Delete
-                  </VoltButton>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <div className="p-6 font-mono text-ink">
+      <div className="mb-6">
+        <h1 className="text-xl font-display font-bold text-ink">Engine Roadmap & Features</h1>
+        <p className="text-xs text-mute mt-1">Status of the 9 live features and 11 pipeline engines</p>
       </div>
-      {editing && (
-        <div className="mt-6 p-4 bg-panel border border-line rounded-lg">
-          <h3 className="font-medium mb-3">Add New Feature</h3>
-          <input
-            placeholder="SF-XX"
-            value={editing?.id || ''}
-            onChange={(e) => setEditing(prev => prev ? { ...prev, id: e.target.value } : { id: e.target.value })}
-            className="w-full bg-void border border-line rounded-lg px-4 py-3 font-mono text-sm text-ink placeholder:text-dim mb-3"
-          />
-          <select
-            className="bg-void border border-line rounded-lg px-4 py-3 font-mono text-sm text-ink"
-            onChange={(e) => setEditing(prev => prev ? { ...prev, milestone: e.target.value } : { milestone: e.target.value })}
-          >
-            <option value="M1">M1</option>
-            <option value="M2">M2</option>
-            <option value="M3">M3</option>
-            <option value="M4">M4</option>
-          </select>
-          <select
-            className="bg-void border border-line rounded-lg px-4 py-3 font-mono text-sm text-ink"
-            onChange={(e) => setEditing(prev => prev ? { ...prev, status: e.target.value } : { status: e.target.value })}
-          >
-            <option value="live">Live</option>
-            <option value="in-progress">In Progress</option>
-            <option value="planned">Planned</option>
-          </select>
-          <VoltButton onClick={() => { handleSave(editing); setEditing(null) }} className="w-full">
-            Save
-          </VoltButton>
-        </div>
-      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {features.map(f => (
+          <div key={f.id} className="bg-panel border border-line rounded-xl p-4 flex items-center justify-between">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-xs font-bold text-volt">{f.id}</span>
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-raise text-dim">{f.milestone}</span>
+              </div>
+              <div className="text-xs font-medium text-ink">{f.title}</div>
+            </div>
+            <button
+              onClick={() => toggleStatus(f)}
+              className={`px-2.5 py-1 rounded text-[11px] font-bold border transition-colors ${
+                f.status === 'live'
+                  ? 'bg-volt/10 border-volt/40 text-volt'
+                  : 'bg-void border-line text-dim hover:text-mute'
+              }`}
+            >
+              {f.status === 'live' ? 'LIVE' : 'PLANNED'}
+            </button>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

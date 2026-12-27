@@ -1,46 +1,40 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import React, { createContext, useContext, useState } from 'react'
+import { CheckCircle2, AlertTriangle, XCircle, Info, X } from 'lucide-react'
 
-export const ToastContext = createContext()
+const ToastContext = createContext(null)
 
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([])
 
-  const toast = (message, type = 'success') => {
-    const id = Date.now() + Math.random()
-    const newToast = { id, message, type }
-    setToasts(prev => [...prev, newToast])
-    autoDismiss(id)
-    return id
-  }
-
-  const autoDismiss = (id) => {
-    const timer = setTimeout(() => {
+  const addToast = (message, type = 'info') => {
+    const id = Date.now() + Math.random().toString()
+    setToasts(prev => [...prev, { id, message, type }])
+    setTimeout(() => {
       setToasts(prev => prev.filter(t => t.id !== id))
-    }, 3000)
-    return () => clearTimeout(timer)
+    }, 4000)
   }
 
-  useEffect(() => {
-    return () => {
-      // cleanup timeouts on unmount
-    }
-  }, [])
+  const removeToast = (id) => {
+    setToasts(prev => prev.filter(t => t.id !== id))
+  }
 
   return (
-    <ToastContext.Provider value={{ toasts, toast }}>
+    <ToastContext.Provider value={{ addToast }}>
       {children}
-      <div role="alert" aria-live="polite" className="fixed bottom-6 right-6 z-50 space-y-2">
-        {toasts.map((t) => (
+      <div className="fixed top-20 right-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none">
+        {toasts.map(t => (
           <div
             key={t.id}
-            className="bg-panel border border-line rounded-lg px-4 py-3 font-mono text-sm flex items-center gap-2 animate-in fade-in-sm"
-            style={{ backgroundColor: t.type === 'success' ? 'rgba(0,229,199,0.2)' : 'rgba(255,180,84,0.2)' }}
+            className="pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-lg border bg-panel shadow-2xl text-xs font-mono text-ink border-line"
           >
-            {t.type === 'success'
-              ? '<svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><stroke class="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-7-7h7m0 0l-7 7h7"/><path class="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M12 2v4m0 12v-4"/><circle class="currentColor" cx="12" cy="12" r="10"/></svg>'
-              : '<svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><stroke class="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>'
-            }
-            <span className="text-ink">{t.message}</span>
+            {t.type === 'success' && <CheckCircle2 className="w-4 h-4 text-volt shrink-0" />}
+            {t.type === 'error' && <XCircle className="w-4 h-4 text-rose-400 shrink-0" />}
+            {t.type === 'warning' && <AlertTriangle className="w-4 h-4 text-amberglow shrink-0" />}
+            {t.type === 'info' && <Info className="w-4 h-4 text-volt shrink-0" />}
+            <span className="flex-1">{t.message}</span>
+            <button onClick={() => removeToast(t.id)} className="text-dim hover:text-ink">
+              <X className="w-3.5 h-3.5" />
+            </button>
           </div>
         ))}
       </div>
@@ -49,7 +43,8 @@ export function ToastProvider({ children }) {
 }
 
 export function useToast() {
-  const context = ToastContext
-  if (!context) throw new Error('useToast must be used within ToastProvider')
-  return context
+  const ctx = useContext(ToastContext)
+  return ctx || { addToast: () => {} }
 }
+
+export default ToastProvider
