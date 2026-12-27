@@ -7,8 +7,8 @@ function isValidHttpUrl(str) {
   if (!str || typeof str !== 'string') return false
   if (str.includes('[SENSITIVE]') || str.includes('placeholder') || str.includes('your-supabase')) return false
   try {
-    const u = new URL(str)
-    return u.protocol === 'http:' || u.protocol === 'https:'
+    const parsed = new URL(str)
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
   } catch (_) {
     return false
   }
@@ -23,8 +23,8 @@ export const isSupabaseReady = () => {
   )
 }
 
-// Fallback dummy query interface that never throws
-const createDummyQuery = () => ({
+// Complete mock client that guarantees zero runtime crashes in offline/demo mode
+const createMockQuery = () => ({
   select: () => Promise.resolve({ data: [], error: null }),
   insert: () => Promise.resolve({ data: null, error: null }),
   update: () => Promise.resolve({ data: null, error: null }),
@@ -35,11 +35,11 @@ const createDummyQuery = () => ({
 })
 
 const mockClient = {
-  from: createDummyQuery,
+  from: createMockQuery,
   rpc: () => Promise.resolve({ data: null, error: null }),
   auth: {
     getSession: () => Promise.resolve({ data: { session: null }, error: null }),
-    signInWithPassword: () => Promise.resolve({ data: {}, error: new Error('Running in deterministic offline mode.') }),
+    signInWithPassword: () => Promise.resolve({ data: {}, error: new Error('StaticFlow offline mode: sign in simulated.') }),
     signOut: () => Promise.resolve({ error: null }),
     onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } })
   }
@@ -56,18 +56,12 @@ if (isSupabaseReady()) {
       }
     })
   } catch (err) {
-    console.warn('[StaticFlow] Supabase initialization failed, running in fallback mode:', err)
+    console.warn('[StaticFlow] Supabase initialization failed, falling back to offline mode:', err)
     clientInstance = mockClient
   }
 } else {
-  // Safe dummy initialization with valid URL format to satisfy module callers
-  try {
-    clientInstance = createClient('https://mock-staticflow.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.dummy', {
-      auth: { persistSession: false, autoRefreshToken: false }
-    })
-  } catch (_) {
-    clientInstance = mockClient
-  }
+  // Gracefully stay on mockClient without throwing any URL validation error
+  clientInstance = mockClient
 }
 
 export const supabase = clientInstance
