@@ -23,7 +23,6 @@ export const isSupabaseReady = () => {
   )
 }
 
-// Complete mock client that guarantees zero runtime crashes in offline/demo mode
 const createMockQuery = () => ({
   select: () => Promise.resolve({ data: [], error: null }),
   insert: () => Promise.resolve({ data: null, error: null }),
@@ -39,7 +38,7 @@ const mockClient = {
   rpc: () => Promise.resolve({ data: null, error: null }),
   auth: {
     getSession: () => Promise.resolve({ data: { session: null }, error: null }),
-    signInWithPassword: () => Promise.resolve({ data: {}, error: new Error('StaticFlow offline mode: sign in simulated.') }),
+    signInWithPassword: () => Promise.resolve({ data: {}, error: new Error('StaticFlow offline mode.') }),
     signOut: () => Promise.resolve({ error: null }),
     onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } })
   }
@@ -50,18 +49,11 @@ let clientInstance = mockClient
 if (isSupabaseReady()) {
   try {
     clientInstance = createClient(rawUrl, rawKey, {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false
-      }
+      auth: { persistSession: false, autoRefreshToken: false }
     })
   } catch (err) {
-    console.warn('[StaticFlow] Supabase initialization failed, falling back to offline mode:', err)
     clientInstance = mockClient
   }
-} else {
-  // Gracefully stay on mockClient without throwing any URL validation error
-  clientInstance = mockClient
 }
 
 export const supabase = clientInstance
