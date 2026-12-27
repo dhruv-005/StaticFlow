@@ -1,13 +1,14 @@
-export default function Blueprint() {
+import React from 'react'
+
+export function Blueprint({ children, className = '', ...props }) {
   return (
-    <div className="fixed inset-0 -z-10 pointer-events-none">
-      <div className="absolute inset-0" style={{
-        backgroundImage: 'linear-gradient(rgba(27,36,41,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(27,36,41,0.5) 1px, transparent 1px)',
-        backgroundSize: '40px 40px'
-      }} />
-      <div className="absolute w-[600px] h-[600px] top-[20%] left-[70%] rounded-full" style={{
-        background: 'radial-gradient(circle, rgba(0,229,199,0.06) 0%, transparent 70%)'
-      }} />
+    <div
+      className={`relative bg-panel/60 border border-line rounded overflow-hidden ${className}`}
+      style={{ backgroundImage: 'radial-gradient(var(--dot) 1px, transparent 1px)', backgroundSize: '24px 24px' }}
+      {...props}
+    >
+      {children}
     </div>
   )
 }
+export default Blueprint

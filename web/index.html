@@ -1,63 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" class="dark" style="background-color: #060809; color: #E8F1F2;">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#060809" />
-    <title>StaticFlow AI // Deterministic API Engineering Platform</title>
-    <meta name="description" content="AI-powered API workbench with 9 production neural engines for OpenAPI generation, mock servers, and schema optimization." />
-
-    <!-- Google Fonts Preconnect -->
+    <title>StaticFlow AI // Prompt to Production API</title>
+    <meta name="description" content="StaticFlow turns a natural-language prompt into a live, secured, tested and monitored API — URL, secret keys, contract tests and observability included." />
+    <script>
+      (function(){try{var t=localStorage.getItem('staticflow_theme')||'dark';document.documentElement.classList.remove('light','dark');document.documentElement.classList.add(t);}catch(e){}})();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Critical CSS to prevent FOUC / forced layout shift -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-      *, *::before, *::after {
-        box-sizing: border-box;
-      }
-      html, body {
-        background-color: #060809 !important;
-        color: #E8F1F2 !important;
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        min-height: 100%;
-        font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        overflow-x: hidden;
-      }
-      #root {
-        min-height: 100vh;
-        background-color: #060809;
-        display: flex;
-        flex-direction: column;
-      }
-      /* Initial loader state before React mounts */
-      .sf-boot-loader {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #060809;
-        color: #00E5C7;
-        font-family: 'IBM Plex Mono', monospace;
-        font-size: 12px;
-        letter-spacing: 0.1em;
-      }
+      html,body{margin:0;padding:0;background-color:#060809;color:#E8F1F2;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;}
+      html.light body{background-color:#F2F6F7;color:#0B1A1E;}
+      #root{min-height:100vh;}
+      .sf-boot-loader{min-height:100vh;display:flex;align-items:center;justify-content:center;color:#00E5C7;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.1em;}
+      html.light .sf-boot-loader{color:#00917A;}
     </style>
   </head>
-  <body class="bg-void text-ink font-sans selection:bg-volt selection:text-void">
-    <div id="root">
-      <div class="sf-boot-loader">
-        <span>INITIALIZING_STATICFLOW_CORE // STANDBY...</span>
-      </div>
-    </div>
+  <body>
+    <div id="root"><div class="sf-boot-loader"><span>INITIALIZING_STATICFLOW_CORE // STANDBY...</span></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

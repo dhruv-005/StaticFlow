@@ -1,22 +1,19 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx,html}",
-  ],
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx,html}"],
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        volt: '#00E5C7',
-        void: '#060809',
-        panel: '#0B0F11',
-        raise: '#10161A',
-        line: '#1B2429',
-        ink: '#E8F1F2',
-        mute: '#8CA3AB',
-        dim: '#4E636B',
-        amberglow: '#FFB454',
+        volt: 'rgb(var(--volt) / <alpha-value>)',
+        void: 'rgb(var(--void) / <alpha-value>)',
+        panel: 'rgb(var(--panel) / <alpha-value>)',
+        raise: 'rgb(var(--raise) / <alpha-value>)',
+        line: 'rgb(var(--line) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        mute: 'rgb(var(--mute) / <alpha-value>)',
+        dim: 'rgb(var(--dim) / <alpha-value>)',
+        amberglow: 'rgb(var(--amberglow) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Space Grotesk', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
